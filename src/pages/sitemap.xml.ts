@@ -7,7 +7,7 @@ export const GET: APIRoute = async () => {
   const todayIST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
 
   const routes = [
-    { path: '', lastmod: todayIST, changefreq: 'always', priority: '1.0' },
+    { path: '/', lastmod: todayIST, changefreq: 'always', priority: '1.0' },
     { path: '/shillong-teer', lastmod: todayIST, changefreq: 'hourly', priority: '0.9' },
     { path: '/khanapara-teer', lastmod: todayIST, changefreq: 'hourly', priority: '0.9' },
     { path: '/juwai-teer', lastmod: todayIST, changefreq: 'hourly', priority: '0.9' },
