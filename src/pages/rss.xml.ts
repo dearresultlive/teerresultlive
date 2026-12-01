@@ -1,7 +1,10 @@
 import type { APIRoute } from 'astro';
-import liveData from '../data/teer_live_results.json';
+import { getFreshTeerData } from '../utils/getFreshTeerData';
+
+export const prerender = false;
 
 export const GET: APIRoute = async () => {
+  const liveData = await getFreshTeerData();
   const host = 'https://teerresultlive.in';
   const pubDate = new Date(liveData.updated_at || Date.now()).toUTCString();
   const todayFormatted = liveData.date.split('-').reverse().join('/');
@@ -42,7 +45,7 @@ export const GET: APIRoute = async () => {
     {
       key: 'night',
       title: `Shillong Night Teer Result Today (${todayFormatted}) • Night Archery Hits`,
-      link: `${host}/`,
+      link: `${host}/shillong-night-teer`,
       data: liveData.games.night,
       schedule: '1st Round: 10:30 PM | 2nd Round: 11:30 PM',
       venue: 'Shillong Club Night Archery Ground'

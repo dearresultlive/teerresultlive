@@ -25,18 +25,7 @@ const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "Teer Result Live",
-  "alternateName": [
-    "Shillong Teer Result",
-    "Khanapara Teer",
-    "Welcome Teer Result",
-    "Guwahati Teer",
-    "Assam Meghalaya Teer",
-    "Teer Live",
-    "শিলং তীর রেজাল্ট",
-    "খানাপাড়া তীর",
-    "তিৰ ৰিজাল্ট",
-    "शिलांग तीर रिजल्ट"
-  ],
+  "alternateName": ["teerresultlive.in", "Teer Live"],
   "url": host,
   "potentialAction": {
     "@type": "SearchAction",
@@ -107,162 +96,126 @@ let pageFaqs: Array<{ q: string; a: string }> = [];
 if (cleanPath === '/shillong-teer') {
   pageFaqs = [
     {
-      q: "What time is Shillong Teer result declared today?",
-      a: "Shillong Teer 1st Round (FR) is declared at 3:45 PM IST and the 2nd Round (SR) is declared at 4:45 PM IST, Monday to Saturday."
-    },
-    {
-      q: "Where is Shillong Teer conducted?",
-      a: "Shillong Teer is officially conducted at the Polo Ground in Shillong, Meghalaya by the Khasi Hills Archery Sports Association (KHASA)."
-    },
-    {
-      q: "How is the Shillong Teer winning number decided?",
-      a: "50 licensed traditional archers shoot bamboo arrows at a cylindrical target. The arrows that hit are counted, and the last two digits of the total count form the winning number (e.g. 748 hits = winning number 48)."
-    },
-    {
-      q: "Is Shillong Teer held on Sundays?",
-      a: "No, Sunday is an official archery holiday. Shillong Teer operates only from Monday to Saturday."
-    },
-    {
-      q: "What is Shillong Welcome Teer Result?",
-      a: "Shillong Welcome Teer refers to the official opening daily archery contest scores and advance target predictions announced at Polo Ground, Shillong."
+      q: "Where can I check the fastest Shillong Teer live result?",
+      a: "You can monitor our live results board directly on teerresultlive.in, where zero-refresh updates stream from Polo Ground observers within seconds of declaration."
     },
     {
       q: "What is Shillong Teer Counter Result?",
       a: "Shillong Teer Counter Result refers to the official winning hit numbers verified by referees and posted across authorized archery counters and booking stalls across Meghalaya and Assam immediately after the arrow count at Polo Ground."
+    },
+    {
+      q: "Is Shillong Teer legal in Meghalaya?",
+      a: "Yes. The traditional sport of archery and its associated activities are regulated by the Meghalaya state government under the Meghalaya Amusements and Betting Tax (Amendment) Act 1982."
+    },
+    {
+      q: "How can I calculate today's common numbers?",
+      a: "You can use our interactive Teer Formula Calculator above to enter previous day FR and SR numbers. It automatically generates Direct numbers, House, and Ending predictions."
     }
   ];
 } else if (cleanPath === '/khanapara-teer') {
   pageFaqs = [
     {
-      q: "What time is Khanapara Teer result declared today?",
-      a: "Khanapara Teer 1st Round is announced at 4:00 PM IST and 2nd Round at 4:30 PM IST from Monday to Saturday."
-    },
-    {
-      q: "Where does Khanapara Teer take place?",
-      a: "Khanapara Teer takes place in Khanapara, Ri-Bhoi district, located on the Assam-Meghalaya border."
-    },
-    {
-      q: "Why is Khanapara Teer also called Guwahati Teer?",
-      a: "Khanapara Teer is located directly adjacent to Guwahati at the Assam-Meghalaya border gate, so players across Assam commonly refer to it as Guwahati Teer or Assam Meghalaya Teer."
+      q: "Are Khanapara and Assam Teer the same game?",
+      a: "Yes. Because Khanapara sits right along the border between Meghalaya and Assam, enthusiasts frequently refer to Khanapara Teer as Assam Teer, Guwahati Teer, or Assam Meghalaya Teer."
     },
     {
       q: "Where can I get Khanapara Teer hit number alerts?",
-      a: "You can receive instant Khanapara Teer 1st Round (4:00 PM) and 2nd Round (4:30 PM) hit numbers directly on your phone by joining our official Telegram channel or using our live board 1-click share."
+      a: "You can get instant Khanapara Teer 1st Round (4:00 PM) and 2nd Round (4:30 PM) verified hit numbers directly on your phone by joining our official Telegram Channel or using our live board 1-click share button to forward scores directly to your groups."
     },
     {
-      q: "What are Khanapara Teer common numbers?",
-      a: "Common numbers are target predictions calculated based on past frequency charts, house/ending trends, and formula models."
+      q: "What happens if rain delays the shooting?",
+      a: "Archers shoot in light rain, but severe thunderstorms can delay declared numbers by 10 to 15 minutes until arrow counting finishes under sheltered pavilions."
     },
     {
-      q: "Is Khanapara Teer open on Sundays?",
-      a: "No. Khanapara Teer is closed on Sundays in accordance with state sports regulations. Shooting resumes every Monday at 3:48 PM IST."
-    },
-    {
-      q: "What is the payout rate for Khanapara Teer?",
-      a: "Single numbers pay 80:1 (₹800 on a ₹10 ticket), House or Ending pays 9:1, and a forecast on both rounds pays 4,000:1."
+      q: "Is Sunday Khanapara Teer open?",
+      a: "No. Khanapara Teer is closed every Sunday in accordance with Meghalaya archery sports regulations. Live shooting resumes Monday at 3:48 PM IST."
     }
   ];
 } else if (cleanPath === '/shillong-night-teer') {
   pageFaqs = [
     {
-      q: "What time is Shillong Night Teer result declared today?",
-      a: "Shillong Night Teer 1st Round is declared at 10:30 PM IST and 2nd Round at 11:30 PM IST, Monday to Saturday."
+      q: "What time is Shillong Night Teer result declared?",
+      a: "First Round (FR) is declared at 10:30 PM IST and Second Round (SR) is declared at 11:30 PM IST, Monday to Saturday."
     },
     {
-      q: "When does Night Teer shooting start?",
-      a: "Night archery shooting begins at 10:18 PM IST for the First Round and 11:18 PM IST for the Second Round."
+      q: "Where can I see previous Night Teer hit results?",
+      a: "Use the interactive table above or visit our Previous Results Archive to filter and inspect historical Night Teer winning numbers."
     },
     {
-      q: "Where is Shillong Night Teer conducted?",
-      a: "Shillong Night Teer is conducted under illuminated archery grounds in Shillong, Meghalaya."
+      q: "Is Night Teer open on Sundays?",
+      a: "No. In accordance with Meghalaya sports regulations, archery grounds remain closed on Sunday nights. Live shooting resumes every Monday night at 10:18 PM IST."
     },
     {
-      q: "Is Shillong Night Teer open on Sundays?",
-      a: "No, Sunday is an official archery holiday across Meghalaya. Night Teer operates from Monday to Saturday."
-    },
-    {
-      q: "What is the payout for Shillong Night Teer?",
-      a: "A direct 2-digit number win pays 80:1 (₹80 for ₹1 bet), while House or Ending pays 9:1, and Forecast pays 4,000:1."
+      q: "How to get 0-second live alerts for Night Teer?",
+      a: "Join our official Telegram Channel or keep this page open; our live card updates with zero refresh within seconds of the referee declaration."
     }
   ];
 } else if (cleanPath === '/juwai-teer') {
   pageFaqs = [
     {
-      q: "What time is Juwai Teer result declared today?",
-      a: "Juwai Teer 1st Round is declared at 1:45 PM IST and 2nd Round at 2:30 PM IST, Monday to Saturday."
+      q: "Why does Juwai Teer start earlier than other Teer games?",
+      a: "Juwai clubs follow their traditional early afternoon timetable so local archers and observers can finish before late afternoon tribal sporting matches begin."
     },
     {
-      q: "Where is Juwai Teer conducted?",
-      a: "Juwai Teer is conducted in the historic town of Juwai, West Jaintia Hills district, Meghalaya."
+      q: "Where can I see previous Juwai hit results?",
+      a: "Browse our Previous Results Archive or use the table above to filter and inspect historical winning hit records across all months."
+    },
+    {
+      q: "Is Juwai Teer held on Sundays?",
+      a: "No. Archery contests are suspended on Sundays across all Meghalaya grounds. Juwai live shooting resumes Monday at 1:42 PM IST."
     },
     {
       q: "How is the Juwai winning number calculated?",
       a: "Archers shoot cane arrows at a circular target. The total number of arrows hitting the target are counted, and the last two digits become the official winning number (e.g. 596 arrows = number 96)."
-    },
-    {
-      q: "Is Juwai Teer held on Sundays?",
-      a: "No, Sunday is an official archery holiday across Meghalaya. Juwai Teer is conducted only from Monday to Saturday."
-    },
-    {
-      q: "What is the payout for Juwai Teer?",
-      a: "A direct 2-digit number win pays 80:1 (₹80 for ₹1 bet), while House or Ending pays 9:1 (₹9 for ₹1 bet)."
     }
   ];
 } else if (cleanPath === '/juwai-morning-teer') {
   pageFaqs = [
     {
-      q: "What time is Juwai Morning Teer result declared today?",
-      a: "Juwai Morning Teer 1st Round is declared at 10:30 AM IST and 2nd Round at 11:30 AM IST, Monday to Saturday."
+      q: "What time is Juwai Morning Teer declared today?",
+      a: "Juwai Morning Teer First Round (FR) is declared at 10:30 AM IST and Second Round (SR) at 11:30 AM IST, Monday to Saturday."
     },
     {
       q: "Where is Juwai Morning Teer conducted?",
-      a: "Juwai Morning Teer is conducted at the Jowai Archery Ground in West Jaintia Hills, Meghalaya."
+      a: "It is officially held at Jowai Archery Ground in the West Jaintia Hills district of Meghalaya."
     },
     {
-      q: "How is the Juwai Morning winning number determined?",
-      a: "Traditional archers shoot cane arrows at a circular straw target. The total number of arrows hitting the target are counted, and the last two digits become the official winning number (e.g. 827 arrows = number 27)."
+      q: "Is Juwai Morning Teer conducted on Sundays?",
+      a: "No. Archery activities are closed on Sundays throughout Meghalaya. Games resume Monday morning at 10:30 AM IST."
     },
     {
-      q: "Is Juwai Morning Teer held on Sundays?",
-      a: "No, Sunday is an official archery holiday across Meghalaya. Juwai Morning Teer runs only Monday through Saturday."
-    },
-    {
-      q: "What is the payout for Juwai Morning Teer?",
-      a: "A direct 2-digit number win pays 80:1 (₹80 for ₹1 bet), while House or Ending pays 9:1 (₹9 for ₹1 bet)."
+      q: "Where can I see previous Juwai Morning hit results?",
+      a: "Use our historical archive table above to search any 2-digit number or switch games to view daily confirmed outcomes."
     }
   ];
 } else if (cleanPath === '/dream-numbers') {
   pageFaqs = [
     {
-      q: "How do Teer dream numbers work?",
-      a: "In traditional Khasi folklore, dreams are believed to correspond to specific numbers. For example, dreaming of a snake often maps to House 9 (ending 09, 19, etc.), while water relates to 4 or 7."
-    },
-    {
-      q: "How can I find my dream number?",
-      a: "Search your dream symbol (e.g., fish, tiger, flying, wedding) in our directory above to see the traditional Direct, House, and Ending numbers."
+      q: "Can dream numbers guarantee a 100% win in Teer?",
+      a: "No. Dream numbers are rooted in centuries-old tribal folklore and symbolic traditions. Actual winning numbers in Shillong, Khanapara, and Juwai depend solely on the verified arrow counts recorded by licensed referees."
     },
     {
       q: "What should I do if I see multiple symbols in one dream?",
-      a: "If your dream features both a snake (House 9) and water (House 4), look for overlap or cross-pairings such as 49 or 94. Focus on the most vivid object of the dream."
+      a: "If your dream features both a snake (House 9) and water (House 4), look for overlap or cross-pairings such as 49 or 94. Focus on the most vivid emotion or the central object of the dream."
     },
     {
       q: "Can I use these dream numbers for Khanapara and Juwai Teer?",
       a: "Yes. The symbolic dream numbers dictionary is universally followed across Northeast India, including Shillong Teer, Khanapara Teer (Guwahati), Juwai Teer, and Night Teer."
     },
     {
-      q: "Can dream numbers guarantee a 100% win?",
-      a: "No. Dream numbers are rooted in centuries-old tribal folklore and cultural tradition. Actual winning numbers in Shillong, Khanapara, and Juwai depend solely on the verified arrow counts recorded by licensed referees."
+      q: "How do I search for a dream in Bengali, Assamese, or Hindi?",
+      a: "You can type either English terms (e.g. \"snake\"), Assamese (e.g. \"সাপ\"), Hindi (e.g. \"सांप\"), or Bengali in the search box above to instantly filter matching rows."
     }
   ];
 } else if (cleanPath === '/previous-results') {
   pageFaqs = [
     {
-      q: "Where can I view old Shillong and Khanapara Teer hit records?",
-      a: "Our archive table provides complete historical First Round and Second Round results for Shillong, Khanapara, and Juwai Teer with instant 2-digit number search."
+      q: "How often is the previous results archive updated?",
+      a: "The archive is automatically updated every day as soon as official First Round and Second Round numbers are declared and verified from Polo Ground."
     },
     {
-      q: "How often do Teer hit numbers repeat?",
-      a: "While every archery contest is an independent event, players study hit frequency charts and recurring house/ending patterns across the previous 30 to 90 days."
+      q: "Can I search numbers for a specific date?",
+      a: "Yes, you can search either by number (e.g. \"68\") or browse by date directly in the table above."
     }
   ];
 } else if (cleanPath === '/') {
@@ -276,28 +229,28 @@ if (cleanPath === '/shillong-teer') {
       a: "Juwai Teer 1st Round is announced at 1:45 PM and 2nd Round at 2:30 PM. Khanapara Teer 1st Round is announced at 4:00 PM and 2nd Round at 4:30 PM IST."
     },
     {
-      q: "How is the Teer winning result calculated?",
-      a: "Registered archers shoot arrows at cylindrical targets. The total arrows hitting the target are counted, and the last two digits of the count determine the winning number."
-    },
-    {
-      q: "What are House and Ending in Teer common numbers?",
-      a: "In two-digit numbers, 'House' refers to the tens digit (in 74, House is 7), and 'Ending' refers to the units digit (in 74, Ending is 4)."
-    },
-    {
-      q: "What is Shillong Welcome Teer Result and Advance Number?",
-      a: "Shillong Welcome Teer refers to the official opening archery round scores and daily advance target predictions announced by authorized Khasi archery associations at Polo Ground."
-    },
-    {
-      q: "Is Khanapara Teer also called Guwahati Teer or Assam Meghalaya Teer?",
-      a: "Yes, Khanapara Teer is widely known as Guwahati Teer and Assam Meghalaya Teer Result because the archery grounds are located at Khanapara gate along the Assam-Meghalaya interstate border."
-    },
-    {
       q: "Where can I get the fastest 0-second Teer result today live?",
       a: "You can check 0-second verified Teer result today live on this portal for Shillong (3:45 PM & 4:45 PM), Khanapara Guwahati (4:00 PM & 4:30 PM), and Juwai (1:45 PM & 2:30 PM) direct from Polo Ground."
     },
     {
-      q: "How to check Shillong Teer result in Bengali (শিলং তীর রেজাল্ট লাইভ)?",
-      a: "আমাদের ওয়েবসাইটে প্রতিদিনের শিলং তীর রেজাল্ট (Shillong Teer Result), খানাপাড়া তীর এবং জওয়াই তীরের ১ম ও ২য় রাউন্ডের লাইভ ফলাফল সবার আগে সরাসরি প্রকাশিত হয়।"
+      q: "How are House and Ending calculated in Teer target numbers?",
+      a: "In two-digit numbers, 'House' refers to the tens digit (e.g. in 56, House is 5), and 'Ending' refers to the units digit (e.g. in 56, Ending is 6). Check our interactive formula engine for mathematical combinations."
+    },
+    {
+      q: "What is Shillong Welcome Teer Result and Advance Number?",
+      a: "Shillong Welcome Teer refers to the official morning opening scores and advance target numbers announced by authorized Khasi archery associations at Polo Ground."
+    },
+    {
+      q: "Where can I find today's Khanapara Teer Hit Number and Common Numbers?",
+      a: "Official Khanapara Teer hit numbers, direct targets, and House Ending predictions are updated daily at 4:00 PM and 4:30 PM on our dedicated Khanapara Teer Live Counter."
+    },
+    {
+      q: "How can I check the official Shillong Teer Counter Result feed?",
+      a: "For comprehensive round-by-round statistics and historical counter hit records, visit our official Shillong Teer Counter Page updated direct from Polo Ground."
+    },
+    {
+      q: "শিলং তীর রেজাল্ট লাইভ (Shillong Teer Result in Bengali) কীভাবে দেখবেন?",
+      a: "আমাদের পোর্টালে প্রতিদিনের শিলং তীর রেজাল্ট (Shillong Teer Live Result), খানাপাড়া তীর এবং জওয়াই তীরের ১ম ও ২য় রাউন্ডের সঠিক ফলাফল সরাসরি আপডেট করা হয়।"
     }
   ];
 }
@@ -344,11 +297,12 @@ const breadcrumbSchema = {
   "itemListElement": breadcrumbItems
 };
 
-// 5. Structured Data: Contextual SportsEvent Schema (Only for sports result pages)
+// 5. Structured Data: Contextual SportsEvent Schema (Only for sports result pages on shooting days Mon-Sat)
 const todayISTDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+const isSundayIST = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' }).format(new Date()) === 'Sun';
 
 let sportsEventSchema = null;
-if (isSportsPage) {
+if (isSportsPage && !isSundayIST) {
   let eventName = "Shillong Teer Traditional Archery Competition";
   let eventDesc = "Daily official traditional archery contest conducted by Khasi Hills Archery Sports Association (KHASA) at Polo Ground, Shillong.";
   let startTime = `${todayISTDate}T15:45:00+05:30`;
@@ -376,6 +330,16 @@ if (isSportsPage) {
     endTime = `${todayISTDate}T14:30:00+05:30`;
     locationName = "Juwai Archery Grounds";
     locality = "Juwai";
+    region = "Meghalaya";
+    postalCode = "793150";
+    performerName = "West Jaintia Hills Traditional Archery Clubs";
+  } else if (cleanPath === '/juwai-morning-teer') {
+    eventName = "Juwai Morning Teer Traditional Archery Competition";
+    eventDesc = "Daily official morning traditional archery contest conducted at Jowai Archery Ground, West Jaintia Hills, Meghalaya.";
+    startTime = `${todayISTDate}T10:30:00+05:30`;
+    endTime = `${todayISTDate}T11:30:00+05:30`;
+    locationName = "Jowai Archery Ground";
+    locality = "Jowai";
     region = "Meghalaya";
     postalCode = "793150";
     performerName = "West Jaintia Hills Traditional Archery Clubs";
@@ -422,14 +386,6 @@ if (isSportsPage) {
     "performer": {
       "@type": "SportsTeam",
       "name": performerName
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "INR",
-      "availability": "https://schema.org/InStock",
-      "url": cleanCanonical,
-      "validFrom": `${todayISTDate}T06:00:00+05:30`
     }
   };
 }
@@ -469,7 +425,6 @@ const contactPageSchema = isContactPage ? {
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>{title}</title>
   <meta name="description" content={description} />
-  <meta name="keywords" content="Shillong teer result, Shillong teer counter result, shillong teer result today live, Khanapara teer result, Juwai teer result, Shillong night teer, meghalaya teer result live, assam meghalaya teer result, teer counter live, welcome teer result, teer common numbers, teer house ending, teer dream numbers, শিলং তীর রেজাল্ট, খানাপাড়া তীর, তিৰ ৰিজাল্ট, शिलांग तीर" />
   <link rel="canonical" href={cleanCanonical} />
 
   <!-- Google News & RSS 2.0 Feed Discovery -->
@@ -504,9 +459,6 @@ const contactPageSchema = isContactPage ? {
   {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && (
     <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />
   )}
-
-  <!-- Cuelinks Publisher Domain Ownership Verification -->
-  <meta name="cuelinks-verification" content="VERIFY-CL-LSAG5BLG" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />

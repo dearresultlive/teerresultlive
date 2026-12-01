@@ -1,9 +1,19 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import dreamList from '../data/dream_numbers.json';
 
 export default function DreamNumberSearch() {
   const [query, setQuery] = useState('');
   const [copiedNumber, setCopiedNumber] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const params = new URLSearchParams(window.location.search);
+      const urlQuery = params.get('q');
+      if (urlQuery) {
+        setQuery(urlQuery);
+      }
+    }
+  }, []);
 
   const filtered = useMemo(() => {
     if (!query.trim()) return dreamList;
