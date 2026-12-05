@@ -1,6 +1,6 @@
 {
   "date": "2026-12-05",
-  "updated_at": "2026-12-05T12:18:41.529Z",
+  "updated_at": "2026-12-05T16:59:54.779Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -164,12 +164,13 @@
         ]
       },
       "fr_verification": "VERIFIED",
-      "sr_verification": "FAST_UPDATE",
+      "sr_verification": "VERIFIED",
       "fr_sources": [
         "juwaimorning_direct",
         "juwaimorning_api"
       ],
       "sr_sources": [
+        "juwaimorning_direct",
         "juwaimorning_api"
       ]
     },
