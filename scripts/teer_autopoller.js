@@ -231,15 +231,15 @@ async function fetchJuwaiMorningDirect() {
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
       }
-    }, 6000);
+    }, 9000);
     if (!res.ok) return null;
     const text = await res.text();
-    const titleMatch = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-    const date = titleMatch ? titleMatch[0] : '';
-    const boxMatch = text.match(/<div class=["']result_box["'][^>]*background:#fff[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/i);
-    if (date && boxMatch) {
-      const fr = cleanNumber(boxMatch[1].replace(/<[^>]+>/g, '').trim());
-      const sr = cleanNumber(boxMatch[2].replace(/<[^>]+>/g, '').trim());
+    // Match date strictly from the actual result card header (avoid matching <title> which always shows today's date even before box updates)
+    const cardMatch = text.match(/(\d{4}-\d{2}-\d{2})\s*<\/b>\s*<\/center>[\s\S]{0,350}?Juwai\s+Morning\s+Teer[\s\S]{0,500}?<div class=["']result_box["'][^>]*background:#fff[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/i);
+    if (cardMatch) {
+      const date = cardMatch[1];
+      const fr = cleanNumber(cardMatch[2].replace(/<[^>]+>/g, '').trim());
+      const sr = cleanNumber(cardMatch[3].replace(/<[^>]+>/g, '').trim());
       if (fr !== 'xx' || sr !== 'xx') {
         return { date, fr, sr };
       }
@@ -253,11 +253,12 @@ async function fetchJuwaiMorningDirect() {
 // Source 3C: Dedicated Juwai Morning Result JSON API (juwaimorningresult.com/index.json)
 async function fetchJuwaiMorningResultJson() {
   try {
-    const res = await fetchWithTimeout('https://juwaimorningresult.com/index.json', {
+    const res = await fetchWithTimeout('https://juwaimorningresult.com/index.json?t=' + Date.now(), {
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Accept': 'application/json'
       }
-    }, 6000);
+    }, 9000);
     if (!res.ok) return null;
     const json = await res.json();
     if (json && json.date) {
@@ -596,6 +597,13 @@ async function fetchFromTeerResultsDotCom(targetDate) {
 
       if (!gameKey) continue;
 
+      // Reject tables that explicitly display a non-today date inside the table itself
+      const tableDateMatch = tableHtml.match(/(\d{1,2})[-./](\d{1,2})[-./](\d{4})/);
+      if (tableDateMatch) {
+        const normalizedTableDate = `${tableDateMatch[1].padStart(2, '0')}-${tableDateMatch[2].padStart(2, '0')}-${tableDateMatch[3]}`;
+        if (normalizedTableDate !== expectedDate) continue;
+      }
+
       const rows = [...tableHtml.matchAll(/<tr>[\s\S]*?<\/tr>/gi)];
       if (rows.length >= 3) {
         const resultRow = rows[2][0];
@@ -805,8 +813,8 @@ export async function runPoller() {
     if (!allReports[game]) return;
     const cleanFR = (isToday && !isRoundWindowOpen(game, 'fr')) ? 'xx' : cleanNumber(fr);
     const cleanSR = (isToday && !isRoundWindowOpen(game, 'sr')) ? 'xx' : cleanNumber(sr);
-    // Stale uncleared yesterday table guard
-    if (tier === 2 && yesterdayRecord) {
+    // Stale uncleared yesterday table guard (guards full yesterday pair across all tiers)
+    if (yesterdayRecord) {
       const yFR = cleanNumber(yesterdayRecord[`${game}_fr`]);
       const ySR = cleanNumber(yesterdayRecord[`${game}_sr`]);
       const rawFR = cleanNumber(fr);

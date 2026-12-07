@@ -196,7 +196,7 @@ export async function fetchNightTeerDirect(): Promise<{ date: string; fr: string
 export async function fetchJuwaiMorningDirect(): Promise<{ date: string; fr: string; sr: string } | null> {
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
+    const timeout = setTimeout(() => controller.abort(), 3500);
     const res = await fetch('https://juwaimorningteer.com', {
       signal: controller.signal,
       headers: {
@@ -206,14 +206,14 @@ export async function fetchJuwaiMorningDirect(): Promise<{ date: string; fr: str
     clearTimeout(timeout);
     if (!res.ok) return null;
     const text = await res.text();
-    const titleMatch = text.match(/(\d{4})-(\d{2})-(\d{2})/);
-    const date = titleMatch ? titleMatch[0] : '';
-    const boxMatch = text.match(/<div class=["']result_box["'][^>]*background:#fff[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/i);
-    if (date && boxMatch) {
+    // Match date strictly from the actual result card header (avoid matching <title> which always shows today's date even before box updates)
+    const cardMatch = text.match(/(\d{4}-\d{2}-\d{2})\s*<\/b>\s*<\/center>[\s\S]{0,350}?Juwai\s+Morning\s+Teer[\s\S]{0,500}?<div class=["']result_box["'][^>]*background:#fff[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>[\s\S]*?<b[^>]*>([\s\S]*?)<\/b>/i);
+    if (cardMatch) {
+      const date = cardMatch[1];
       return {
         date,
-        fr: cleanNumber(boxMatch[1].replace(/<[^>]+>/g, '').trim()),
-        sr: cleanNumber(boxMatch[2].replace(/<[^>]+>/g, '').trim())
+        fr: cleanNumber(cardMatch[2].replace(/<[^>]+>/g, '').trim()),
+        sr: cleanNumber(cardMatch[3].replace(/<[^>]+>/g, '').trim())
       };
     }
   } catch (err: any) {
@@ -226,11 +226,12 @@ export async function fetchJuwaiMorningDirect(): Promise<{ date: string; fr: str
 export async function fetchJuwaiMorningResultJson(): Promise<{ date: string; fr: string; sr: string } | null> {
   try {
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 6000);
-    const res = await fetch('https://juwaimorningresult.com/index.json', {
+    const timeout = setTimeout(() => controller.abort(), 3500);
+    const res = await fetch('https://juwaimorningresult.com/index.json?t=' + Date.now(), {
       signal: controller.signal,
       headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
+        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
+        'Accept': 'application/json'
       }
     });
     clearTimeout(timeout);
@@ -655,6 +656,13 @@ export async function fetchFromTeerResultsDotCom(targetDate?: string): Promise<{
 
       if (!gameKey) continue;
 
+      // Reject tables that explicitly display a non-today date inside the table itself
+      const tableDateMatch = tableHtml.match(/(\d{1,2})[-./](\d{1,2})[-./](\d{4})/);
+      if (tableDateMatch) {
+        const normalizedTableDate = `${tableDateMatch[1].padStart(2, '0')}-${tableDateMatch[2].padStart(2, '0')}-${tableDateMatch[3]}`;
+        if (normalizedTableDate !== expectedDate) continue;
+      }
+
       const rows = [...tableHtml.matchAll(/<tr>[\s\S]*?<\/tr>/gi)];
       if (rows.length >= 3) {
         const resultRow = rows[2][0];
@@ -679,7 +687,11 @@ export async function fetchFromTeerResultsDotCom(targetDate?: string): Promise<{
   }
 }
 
-export async function collectAllSourceReports(targetDate: string, yesterdayRecord?: any): Promise<Record<string, SourceReport[]>> {
+export async function collectAllSourceReports(
+  targetDate: string,
+  yesterdayRecord?: any,
+  softDeadlineMs = 2300
+): Promise<Record<string, SourceReport[]>> {
   const reports: Record<string, SourceReport[]> = {
     shillong: [],
     khanapara: [],
@@ -688,22 +700,37 @@ export async function collectAllSourceReports(targetDate: string, yesterdayRecor
     night: []
   };
 
-  const results = await Promise.allSettled([
-    fetchFromInstantTeerResults(),     // 0. InstantTeer API (Tier 1)
-    fetchShillongCDN(),                // 1. Polo Ground CDN (Tier 1)
-    fetchFromTeerResultToday(targetDate),        // 2. TeerResultToday (Tier 2)
-    fetchAggregatorData(),             // 3. TeerResult Aggregator (Tier 2)
-    fetchKhanaparaOrg(),               // 4. KhanaparaTeer.org (Tier 2)
-    fetchNightTeerDirect(),            // 5. NightTeer.com (Tier 2)
-    fetchTeerResultsNet(targetDate),   // 6. TeerResults.net (Tier 2)
-    fetchTeerGroundCom(),              // 7. TeerGround.com (Tier 2)
-    fetchTeerTargetCom(targetDate),    // 8. TeerTarget.com (Tier 2)
-    fetchFromGoogleAppsScript(),       // 9. Google Apps Script Proxy (Tier 2)
-    fetchFromTeerResultsDotCom(targetDate), // 10. TeerResults.com Ultra-Fast Juwai/Multi-Game (Tier 2)
-    fetchJuwaiMorningDirect(),         // 11. JuwaiMorningTeer.com Direct Feed (Tier 1 Ground Authority)
-    fetchJuwaiMorningResultJson(),     // 12. JuwaiMorningResult.com Official API (Tier 1 Ground Authority)
-    fetchShillongTeerGrounds(),        // 13. ShillongTeerGrounds.in Feeder (Tier 2 Scraper)
-    fetchGoodReturns()                 // 14. GoodReturns.in Feeder (Tier 2 Scraper)
+  const tasks: Promise<any>[] = [
+    fetchFromInstantTeerResults(),             // 0. InstantTeer API (Tier 1)
+    fetchShillongCDN(),                        // 1. Polo Ground CDN (Tier 1)
+    fetchFromTeerResultToday(targetDate),      // 2. TeerResultToday (Tier 2)
+    fetchAggregatorData(),                     // 3. TeerResult Aggregator (Tier 2)
+    fetchKhanaparaOrg(),                       // 4. KhanaparaTeer.org (Tier 1)
+    fetchNightTeerDirect(),                    // 5. NightTeer.com (Tier 1)
+    fetchTeerResultsNet(targetDate),           // 6. TeerResults.net (Tier 2)
+    fetchTeerGroundCom(),                      // 7. TeerGround.com (Tier 2)
+    fetchTeerTargetCom(targetDate),            // 8. TeerTarget.com (Tier 2)
+    fetchFromGoogleAppsScript(),               // 9. Google Apps Script Proxy (Tier 2)
+    fetchFromTeerResultsDotCom(targetDate),    // 10. TeerResults.com Ultra-Fast Juwai/Multi-Game (Tier 1)
+    fetchJuwaiMorningDirect(),                 // 11. JuwaiMorningTeer.com Direct Feed (Tier 1 Ground Authority)
+    fetchJuwaiMorningResultJson(),             // 12. JuwaiMorningResult.com Official API (Tier 1 Ground Authority)
+    fetchShillongTeerGrounds(),                // 13. ShillongTeerGrounds.in Feeder (Tier 2 Scraper)
+    fetchGoodReturns()                         // 14. GoodReturns.in Feeder (Tier 2 Scraper)
+  ];
+
+  // Collect settled results incrementally up to softDeadlineMs so 1 slow source never wipes out fast sources
+  const settledValues: any[] = new Array(tasks.length).fill(null);
+  const allDone = Promise.allSettled(
+    tasks.map((p, idx) =>
+      p.then((val) => {
+        settledValues[idx] = val;
+      }).catch(() => {})
+    )
+  );
+
+  await Promise.race([
+    allDone,
+    new Promise<void>((resolve) => setTimeout(resolve, softDeadlineMs))
   ]);
 
   const [
@@ -722,7 +749,7 @@ export async function collectAllSourceReports(targetDate: string, yesterdayRecor
     juwaiMorningJsonRes,
     stgRes,
     goodReturnsRes
-  ] = results.map(r => r.status === 'fulfilled' ? r.value : null);
+  ] = settledValues;
 
   const todayIST = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
   const isToday = targetDate === todayIST;
@@ -731,8 +758,8 @@ export async function collectAllSourceReports(targetDate: string, yesterdayRecor
     if (!reports[game]) return;
     const cleanFR = (isToday && !isRoundWindowOpen(game, 'fr')) ? 'xx' : cleanNumber(fr);
     const cleanSR = (isToday && !isRoundWindowOpen(game, 'sr')) ? 'xx' : cleanNumber(sr);
-    // Stale uncleared yesterday table guard
-    if (tier === 2 && yesterdayRecord) {
+    // Stale uncleared yesterday table guard (guards full yesterday pair across all tiers, and Tier 2 duplicates)
+    if (yesterdayRecord) {
       const yFR = cleanNumber(yesterdayRecord[`${game}_fr`]);
       const ySR = cleanNumber(yesterdayRecord[`${game}_sr`]);
       const rawFR = cleanNumber(fr);

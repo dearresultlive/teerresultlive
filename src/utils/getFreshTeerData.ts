@@ -150,22 +150,37 @@ export async function getFreshTeerData(forceRefresh = false): Promise<TeerData> 
     return result;
   }
 
-  // 3. Fast multi-source consensus evaluation across top 10 fleet with 1500ms timeout
+  // 3. Fast multi-source consensus evaluation across top 15 fleet with non-blocking 2300ms collection window
   try {
-    const fetchPromise = collectAllSourceReports(result.date, result.yesterday);
-    const timeoutPromise = new Promise<null>((resolve) => setTimeout(() => resolve(null), 1800));
+    const fetchPromise = collectAllSourceReports(result.date, result.yesterday, 2300);
+    const timeoutPromise = new Promise<null>((resolve) => setTimeout(() => resolve(null), 2600));
     const allReports = await Promise.race([fetchPromise, timeoutPromise]);
 
     if (allReports) {
-      const consensus = evaluateMultiSourceConsensus(
-        {
-          shillong: { fr: result.games.shillong?.fr || 'xx', sr: result.games.shillong?.sr || 'xx' },
-          khanapara: { fr: result.games.khanapara?.fr || 'xx', sr: result.games.khanapara?.sr || 'xx' },
-          juwai: { fr: result.games.juwai?.fr || 'xx', sr: result.games.juwai?.sr || 'xx' },
-          night: { fr: result.games.night?.fr || 'xx', sr: result.games.night?.sr || 'xx' }
+      const prevCachedGames = (cachedData && cachedData.date === result.date) ? cachedData.games : null;
+      const baselineGames = {
+        shillong: {
+          fr: (result.games.shillong?.fr && result.games.shillong.fr !== 'xx') ? result.games.shillong.fr : (prevCachedGames?.shillong?.fr || 'xx'),
+          sr: (result.games.shillong?.sr && result.games.shillong.sr !== 'xx') ? result.games.shillong.sr : (prevCachedGames?.shillong?.sr || 'xx')
         },
-        allReports
-      );
+        khanapara: {
+          fr: (result.games.khanapara?.fr && result.games.khanapara.fr !== 'xx') ? result.games.khanapara.fr : (prevCachedGames?.khanapara?.fr || 'xx'),
+          sr: (result.games.khanapara?.sr && result.games.khanapara.sr !== 'xx') ? result.games.khanapara.sr : (prevCachedGames?.khanapara?.sr || 'xx')
+        },
+        juwai: {
+          fr: (result.games.juwai?.fr && result.games.juwai.fr !== 'xx') ? result.games.juwai.fr : (prevCachedGames?.juwai?.fr || 'xx'),
+          sr: (result.games.juwai?.sr && result.games.juwai.sr !== 'xx') ? result.games.juwai.sr : (prevCachedGames?.juwai?.sr || 'xx')
+        },
+        juwai_morning: {
+          fr: (result.games.juwai_morning?.fr && result.games.juwai_morning.fr !== 'xx') ? result.games.juwai_morning.fr : (prevCachedGames?.juwai_morning?.fr || 'xx'),
+          sr: (result.games.juwai_morning?.sr && result.games.juwai_morning.sr !== 'xx') ? result.games.juwai_morning.sr : (prevCachedGames?.juwai_morning?.sr || 'xx')
+        },
+        night: {
+          fr: (result.games.night?.fr && result.games.night.fr !== 'xx') ? result.games.night.fr : (prevCachedGames?.night?.fr || 'xx'),
+          sr: (result.games.night?.sr && result.games.night.sr !== 'xx') ? result.games.night.sr : (prevCachedGames?.night?.sr || 'xx')
+        }
+      };
+      const consensus = evaluateMultiSourceConsensus(baselineGames, allReports);
 
       for (const key of ['shillong', 'khanapara', 'juwai', 'juwai_morning', 'night']) {
         const c = consensus[key];
