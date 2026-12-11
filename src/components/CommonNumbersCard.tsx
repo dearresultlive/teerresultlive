@@ -1,9 +1,13 @@
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { Copy, Check } from 'lucide-react';
 import liveData from '../data/teer_live_results.json';
+import archiveData from '../data/previous_teer_archive.json';
+import { calculateDailyCommonNumbers, resolvePreviousPair } from '../utils/teerCommonTargets';
+import type { TeerData } from '../utils/teerShared';
 
 interface CommonNumbersCardProps {
   filterGame?: 'all' | 'shillong' | 'khanapara' | 'juwai' | 'juwai_morning' | 'night';
+  initialData?: TeerData;
 }
 
 interface CommonData {
@@ -45,24 +49,39 @@ const DEFAULT_TARGETS: Record<string, { title: string; color: string; badge: str
   }
 };
 
-export default function CommonNumbersCard({ filterGame = 'all' }: CommonNumbersCardProps) {
+export default function CommonNumbersCard({ filterGame = 'all', initialData }: CommonNumbersCardProps) {
   const [activeTab, setActiveTab] = useState<'shillong' | 'khanapara' | 'juwai' | 'juwai_morning' | 'night'>(
     filterGame === 'all' ? 'shillong' : filterGame
   );
   const [copiedGame, setCopiedGame] = useState<string | null>(null);
 
-  // Extract from liveData with fallback
+  const todayIST = useMemo(() => {
+    try {
+      return new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
+    } catch {
+      return initialData?.date || liveData.date;
+    }
+  }, [initialData?.date]);
+
+  // Resolve daily mathematical target numbers (SSR fresh data first, dynamic formula fallback for new dates)
   const getGameCommon = (key: string): CommonData => {
-    const raw = (liveData.games as any)?.[key]?.common_numbers;
-    if (raw && Array.isArray(raw.direct) && raw.direct.length > 0) {
+    const sourceData: any = initialData || liveData;
+    const raw = sourceData?.games?.[key]?.common_numbers;
+    if (
+      sourceData?.common_numbers_date === todayIST &&
+      raw &&
+      Array.isArray(raw.direct) &&
+      raw.direct.length > 0
+    ) {
       return raw;
     }
-    return DEFAULT_TARGETS[key]?.common || { direct: ['00', '11'], house: [0, 1], ending: [0, 1] };
+    const prev = resolvePreviousPair(key, sourceData?.yesterday, archiveData);
+    return calculateDailyCommonNumbers(prev.fr, prev.sr, todayIST, key);
   };
 
   const copyCommon = (key: string, title: string) => {
     const data = getGameCommon(key);
-    const text = `🎯 *${title.toUpperCase()} (TODAY)*\n▶ Direct: ${data.direct.join(', ')}\n▶ House: ${data.house.join(', ')}\n▶ Ending: ${data.ending.join(', ')}\n⚡ Check official live results: https://teerresultlive.in`;
+    const text = `🎯 *${title.toUpperCase()} (TODAY)*\n▶ Direct: ${data.direct.join(', ')}\n▶ House: ${data.house.join(', ')}\n▶ Ending: ${data.ending.join(', ')}\n⚡ Check live results: https://teerresultlive.in`;
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
       navigator.clipboard.writeText(text);
       setCopiedGame(key);
@@ -88,12 +107,12 @@ export default function CommonNumbersCard({ filterGame = 'all' }: CommonNumbersC
             </span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
-            Daily verified Teer Common Numbers, Hit Numbers, House and Ending targets derived from official formulas.
+            Daily mathematical House, Ending, and Direct combinations calculated from recent round results.
           </p>
         </div>
 
         <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-300 px-2.5 py-1 rounded-full shadow-2xs self-start sm:self-auto">
-          Today's Formula
+          Daily Formula
         </span>
       </div>
 
@@ -194,6 +213,8 @@ export default function CommonNumbersCard({ filterGame = 'all' }: CommonNumbersC
                         ? 'bg-emerald-100 text-emerald-950 border-emerald-300'
                         : activeTab === 'juwai'
                         ? 'bg-blue-100 text-blue-950 border-blue-300'
+                        : activeTab === 'juwai_morning'
+                        ? 'bg-teal-100 text-teal-950 border-teal-300'
                         : 'bg-purple-100 text-purple-950 border-purple-300'
                     }`}
                   >

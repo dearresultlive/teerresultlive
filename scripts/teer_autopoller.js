@@ -17,6 +17,7 @@ import dns from 'node:dns';
 import { broadcastTeerResult } from './telegram_bot.js';
 import { broadcastFacebookTeerResult } from './facebook_publisher.js';
 import { resolveRoundConsensus, evaluateMultiSourceConsensus } from '../src/utils/teerConsensusEngine.js';
+import { applyDynamicCommonNumbers } from '../src/utils/teerCommonTargets.js';
 
 // Force IPv4 first to avoid IPv6 connect timeouts on Node 18+
 dns.setDefaultResultOrder('ipv4first');
@@ -791,6 +792,18 @@ export async function runPoller() {
         }
       }
     }
+    if (!isSunday) {
+      applyDynamicCommonNumbers(liveData.games, archiveRow, archive, todayIST);
+      liveData.common_numbers_date = todayIST;
+    }
+    updated = true;
+  }
+
+  // Ensure daily common numbers are refreshed cleanly for the active date
+  if (liveData.common_numbers_date !== liveData.date) {
+    const yesterdayForTargets = archive.find(item => item.date < liveData.date) || archive[0];
+    applyDynamicCommonNumbers(liveData.games, yesterdayForTargets, archive, liveData.date);
+    liveData.common_numbers_date = liveData.date;
     updated = true;
   }
 

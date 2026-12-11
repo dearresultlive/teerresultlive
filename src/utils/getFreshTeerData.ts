@@ -6,6 +6,7 @@ import {
   isRoundWindowOpen
 } from './liveTeerFetcher';
 import { evaluateMultiSourceConsensus } from './teerConsensusEngine';
+import { applyDynamicCommonNumbers } from './teerCommonTargets';
 
 let cachedData: TeerData | null = null;
 let lastFetchTime = 0;
@@ -121,9 +122,15 @@ export async function getFreshTeerData(forceRefresh = false): Promise<TeerData> 
         delete (result.games[key] as any).sr_sources;
       }
     }
+    applyDynamicCommonNumbers(result.games, priorRecord, archiveData, todayIST);
+    (result as any).common_numbers_date = todayIST;
   } else {
     const priorDay = archiveData?.find((item: any) => item.date < result.date);
     result.yesterday = priorDay || ((archiveData && archiveData.length > 0) ? archiveData[0] : null);
+    if ((result as any).common_numbers_date !== result.date) {
+      applyDynamicCommonNumbers(result.games, result.yesterday, archiveData, result.date);
+      (result as any).common_numbers_date = result.date;
+    }
   }
 
   // Fast short-circuit: If all games relevant for this time of day are already fully declared,

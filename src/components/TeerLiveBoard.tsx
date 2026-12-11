@@ -565,7 +565,7 @@ export default function TeerLiveBoard({ initialData }: { initialData: TeerData }
               Sunday Archery Holiday • Meghalaya Grounds Closed Today
             </p>
             <p className="text-[11px] text-amber-800 leading-relaxed font-medium">
-              Traditional archery shooting is closed on Sundays under KHASA rules. Showing 100% verified winning numbers from the latest session. Live draws resume Monday at 1:45 PM IST.
+              Traditional archery shooting is closed on Sundays under KHASA rules. Showing verified winning numbers from the latest session. Live draws resume Monday at 1:45 PM IST.
             </p>
           </div>
         </div>
@@ -836,7 +836,7 @@ export default function TeerLiveBoard({ initialData }: { initialData: TeerData }
               Share Live Results Instantly on WhatsApp
             </span>
             <span className="text-[10px] text-emerald-700 font-medium">
-              Forward 100% verified numbers directly to groups with one tap.
+              Forward verified numbers directly to groups with one tap.
             </span>
           </div>
         </div>

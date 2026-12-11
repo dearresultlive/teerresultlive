@@ -25,7 +25,7 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
 
 <Layout
   title="Teer Result Today Live • Shillong, Khanapara Result | Teer Result Live"
-  description="Fastest official Teer Result Today Live for Shillong (3:45 PM & 4:45 PM), Khanapara Guwahati (4:00 PM & 4:30 PM), Juwai & Night Teer. Verified FR/SR hit numbers, house ending & dream numbers."
+  description="Live Shillong Teer Result today (3:45 PM & 4:45 PM), Khanapara Guwahati (4:00 PM & 4:30 PM), Juwai & Night Teer scores. Check FR/SR numbers, past archive, house ending & dream numbers."
 >
   <div class="space-y-6">
 
@@ -35,7 +35,7 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
         Teer Result <span id="hero-live-label">Today Live</span> • Shillong, Khanapara (<span id="hero-date-label">{todayDateStr}</span>)
       </h1>
       <p class="text-xs sm:text-sm text-slate-600 font-medium">
-        Welcome to official live results for Shillong, Khanapara (Guwahati), Juwai &amp; Night Teer direct from Polo Ground.
+        Live First Round (FR) and Second Round (SR) archery scores for Shillong, Khanapara (Guwahati), Juwai &amp; Night Teer.
       </p>
     </header>
 
@@ -49,7 +49,7 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
 
     <!-- 2. Today's Target Common Numbers (Direct, House, Ending) -->
     <section id="common-numbers">
-      <CommonNumbersCard client:visible />
+      <CommonNumbersCard client:visible initialData={liveData} />
     </section>
 
     <!-- 3. Interactive Formula & Target Calculator -->
@@ -77,10 +77,10 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
       
       <header class="border-b border-slate-100 pb-3">
         <h2 class="text-base sm:text-xl font-black text-slate-900 leading-snug">
-          Shillong Teer Result Today Live • Khanapara &amp; Juwai Teer Hit Numbers
+          Shillong Teer Result Today Live • Khanapara &amp; Juwai Teer Overview
         </h2>
         <p class="text-xs text-slate-500 mt-1">
-          Welcome to Teer Result Live, India's premier fast-reporting portal for Meghalaya archery traditional sports.
+          Teer Result Live reports daily First Round (FR) and Second Round (SR) outcomes from traditional archery competitions in Meghalaya and the Assam border.
         </p>
       </header>
 
@@ -126,34 +126,30 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
         <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 space-y-2">
           <h3 class="font-black text-slate-900 text-xs uppercase tracking-wide flex items-center gap-1.5">
             <span>🏹</span>
-            <span>Welcome Teer Result &amp; Morning Schedule</span>
+            <span>Morning Sessions &amp; Sunday Holiday Rules</span>
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            In regional archery culture, players and traditional clubs refer to the day's first official opening scores and greetings as the <strong>Welcome Teer Result</strong> (including <strong>Welcome Teer Result Shillong</strong> and <strong>Welcome Teer Result Night</strong>). Along with morning target calculations, these provide early statistical indicators before afternoon competition rounds commence.
+            Daily archery starts with <a href="/juwai-morning-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Juwai Morning Teer</a> (10:30 AM &amp; 11:30 AM) before afternoon rounds begin in Juwai, Shillong, and Khanapara. Under state archery association rules, major Meghalaya grounds close every Sunday and resume on Monday.
           </p>
         </div>
 
         <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 space-y-2">
           <h3 class="font-black text-slate-900 text-xs uppercase tracking-wide flex items-center gap-1.5">
             <span>📍</span>
-            <span>Guwahati Teer &amp; Assam Meghalaya Teer Khela</span>
+            <span>Guwahati &amp; Khanapara Border Grounds</span>
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            Across Guwahati city and the Brahmaputra valley, <a href="/khanapara-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Khanapara Teer</a> is popularly known as <strong>Guwahati Teer Result</strong>, <strong>Assam Meghalaya Teer</strong>, and <strong>Shillong Guwahati Teer Khela</strong>. Situated right at Khanapara gate along the interstate highway, verified 1st Round (4:00 PM) and 2nd Round (4:30 PM) scores are streamed live daily.
+            Across Guwahati city and lower Assam, <a href="/khanapara-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Khanapara Teer</a> is commonly referred to as <strong>Guwahati Teer</strong> or <strong>Assam Meghalaya Teer</strong>. Situated at the Khanapara border gate in Ri-Bhoi, its 1st Round (4:00 PM) and 2nd Round (4:30 PM) results are tracked daily alongside Shillong.
           </p>
         </div>
 
         <div class="bg-slate-50/80 p-4 rounded-xl border border-slate-200/80 space-y-2 sm:col-span-2">
           <h3 class="font-black text-slate-900 text-xs uppercase tracking-wide flex items-center gap-1.5">
             <span>🌐</span>
-            <span>Regional Search Directory • বাংলা • অসমীয়া • हिन्दी</span>
+            <span>Multilingual Archive &amp; Dream Chart Access</span>
           </h3>
           <p class="text-xs text-slate-600 leading-relaxed font-medium">
-            Archery enthusiasts across Assam, West Bengal, Tripura, and Meghalaya search for real-time scores in their local languages. Access our dedicated feeds for 
-            <strong class="text-slate-800">শিলং তীর রেজাল্ট লাইভ</strong> (Shillong Teer Live), 
-            <strong class="text-slate-800">গুয়াহাটি ও খানাপাড়া তীর রেজাল্ট</strong> (Guwahati &amp; Khanapara Teer), 
-            <strong class="text-slate-800">জওয়াই তীর</strong> (Juwai Teer), and 
-            <a href="/dream-numbers" class="text-blue-600 font-bold underline hover:text-blue-800">তীর ড্রিম নাম্বার তালিকা (Teer Dream Number List in Bangla &amp; English)</a>. For Hindi readers: <strong class="text-slate-800">शिलांग तीर रिजल्ट और खानपारा तीर रिजल्ट लाइव</strong>.
+            Visitors from Meghalaya, Assam, West Bengal, and Tripura can explore dedicated game pages for Shillong, Khanapara, Juwai, and <a href="/shillong-night-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Night Teer</a>, browse months of past records in the <a href="/previous-results" class="text-blue-600 font-bold underline hover:text-blue-800">Previous Results Archive</a>, or search traditional symbols in English, Bengali, Assamese, and Hindi in our <a href="/dream-numbers" class="text-blue-600 font-bold underline hover:text-blue-800">Teer Dream Number Directory</a>.
           </p>
         </div>
       </div>
@@ -189,11 +185,11 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
 
           <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 cursor-pointer group">
             <summary class="font-bold text-slate-800 flex items-center justify-between">
-              <span>Where can I get the fastest 0-second Teer result today live?</span>
+              <span>How fast are live Teer results updated on this portal?</span>
               <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              You can check 0-second verified Teer result today live on this portal for Shillong (3:45 PM &amp; 4:45 PM), Khanapara Guwahati (4:00 PM &amp; 4:30 PM), and Juwai (1:45 PM &amp; 2:30 PM) direct from Polo Ground.
+              Live results are checked across multiple feeds during active draw hours (10:30 AM, 1:45 PM–4:45 PM, and 10:30 PM–11:30 PM IST) and update automatically on the board without needing to reload the page.
             </p>
           </details>
 
@@ -203,17 +199,17 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
               <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              In two-digit numbers, 'House' refers to the tens digit (e.g. in 56, House is 5), and 'Ending' refers to the units digit (e.g. in 56, Ending is 6). Check our interactive formula engine for mathematical combinations.
+              In two-digit numbers, 'House' refers to the tens digit (e.g. in 56, House is 5), and 'Ending' refers to the units digit (e.g. in 56, Ending is 6). Check our interactive formula calculator for mathematical combinations.
             </p>
           </details>
 
           <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 cursor-pointer group">
             <summary class="font-bold text-slate-800 flex items-center justify-between">
-              <span>What is Shillong Welcome Teer Result and Advance Number?</span>
+              <span>Are Shillong, Khanapara, and Juwai Teer held on Sundays?</span>
               <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              Shillong Welcome Teer refers to the official morning opening scores and advance target numbers announced by authorized Khasi archery associations at Polo Ground.
+              No. Traditional archery contests in Meghalaya are closed every Sunday under local sports rules. Regular shooting rounds run from Monday to Saturday.
             </p>
           </details>
 
@@ -223,27 +219,27 @@ const todayDateStr = liveData.date.split('-').reverse().join('/');
               <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              Official Khanapara Teer hit numbers, direct targets, and House Ending predictions are updated daily at 4:00 PM and 4:30 PM on our dedicated <a href="/khanapara-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Khanapara Teer Live Counter</a>.
+              Khanapara Teer FR/SR winning numbers, daily formula targets, and past history are updated on our dedicated <a href="/khanapara-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Khanapara Teer Results Page</a>.
             </p>
           </details>
 
           <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 cursor-pointer group">
             <summary class="font-bold text-slate-800 flex items-center justify-between">
-              <span>How can I check the official Shillong Teer Counter Result feed?</span>
+              <span>How can I check the Shillong Teer Counter Result feed?</span>
               <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              For comprehensive round-by-round statistics and historical counter hit records, visit our official <a href="/shillong-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Shillong Teer Counter Page</a> updated direct from Polo Ground.
+              For comprehensive round-by-round statistics and historical records, visit our dedicated <a href="/shillong-teer" class="text-blue-600 font-bold underline hover:text-blue-800">Shillong Teer Counter Page</a>.
             </p>
           </details>
 
           <details class="bg-slate-50 border border-slate-200 rounded-xl p-3 cursor-pointer group">
             <summary class="font-bold text-slate-800 flex items-center justify-between">
-              <span>শিলং তীর রেজাল্ট লাইভ (Shillong Teer Result in Bengali) কীভাবে দেখবেন?</span>
+              <span>শিলং তীর রেজাল্ট লাইভ কীভাবে দেখবেন?</span>
               <span class="text-slate-400 group-open:rotate-180 transition-transform">▼</span>
             </summary>
             <p class="mt-2 text-xs text-slate-600 leading-relaxed">
-              আমাদের পোর্টালে প্রতিদিনের শিলং তীর রেজাল্ট (Shillong Teer Live Result), খানাপাড়া তীর এবং জওয়াই তীরের ১ম ও ২য় রাউন্ডের সঠিক ফলাফল সরাসরি আপডেট করা হয়।
+              আমাদের পোর্টালে প্রতিদিনের শিলং তীর, খানাপাড়া তীর এবং জওয়াই তীরের ১ম ও ২য় রাউন্ডের সঠিক ফলাফল প্রকাশিত হওয়ার সাথে সাথেই আপডেট করা হয়।
             </p>
           </details>
         </div>

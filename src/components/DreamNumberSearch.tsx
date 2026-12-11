@@ -9,7 +9,7 @@ export default function DreamNumberSearch() {
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const urlQuery = params.get('q');
-      if (urlQuery) {
+      if (urlQuery && !urlQuery.includes('search_term_string')) {
         setQuery(urlQuery);
       }
     }

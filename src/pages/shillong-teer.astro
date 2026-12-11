@@ -49,7 +49,7 @@ const yesterdayDateStr = yesterday ? yesterday.date.split('-').reverse().join('/
     <QuickSwitch currentGame="shillong" />
 
     <!-- Today's Shillong Common Numbers -->
-    <CommonNumbersCard client:visible filterGame="shillong" />
+    <CommonNumbersCard client:visible filterGame="shillong" initialData={liveData} />
 
     <!-- Interactive Teer Formula & Target Calculator -->
     <TeerFormulaCalculator client:visible />

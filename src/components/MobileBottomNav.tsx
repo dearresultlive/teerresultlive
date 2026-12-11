@@ -298,7 +298,7 @@ export default function MobileBottomNav({ currentPath = '/' }: Props) {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 font-medium line-clamp-1 mt-0.5">
-                      0-second alerts &amp; daily target house/ending formula
+                      Live alerts &amp; daily target house/ending formula
                     </p>
                   </div>
                 </div>
