@@ -6,7 +6,7 @@ export const prerender = false;
 export const GET: APIRoute = async () => {
   const liveData = await getFreshTeerData();
   const host = 'https://teerresultlive.in';
-  const pubDate = new Date(liveData.updated_at || Date.now()).toUTCString();
+  const pubDate = new Date(liveData.updated_at || `${liveData.date}T10:30:00+05:30`).toUTCString();
   const todayFormatted = liveData.date.split('-').reverse().join('/');
 
   const games = [
@@ -60,14 +60,14 @@ export const GET: APIRoute = async () => {
       const house = data?.common_numbers?.house ? data.common_numbers.house.join(', ') : 'Check online';
       const ending = data?.common_numbers?.ending ? data.common_numbers.ending.join(', ') : 'Check online';
 
-      const description = `Official ${data?.name || 'Teer'} traditional archery competition results for ${todayFormatted}. First Round (FR): ${fr}, Second Round (SR): ${sr}. Venue: ${venue}. Schedule: ${schedule}. Target House: ${house}, Ending: ${ending}.`;
+      const description = `${data?.name || 'Teer'} traditional archery competition results for ${todayFormatted}. First Round (FR): ${fr}, Second Round (SR): ${sr}. Venue: ${venue}. Schedule: ${schedule}. Target House: ${house}, Ending: ${ending}.`;
 
       const contentEncoded = `
         <![CDATA[
           <h2>${title}</h2>
           <p><strong>Date:</strong> ${todayFormatted}</p>
           <p><strong>Venue:</strong> ${venue}</p>
-          <p><strong>Official Schedule:</strong> ${schedule}</p>
+          <p><strong>Schedule:</strong> ${schedule}</p>
           <hr />
           <h3>Declared Winning Numbers:</h3>
           <ul>
@@ -77,7 +77,7 @@ export const GET: APIRoute = async () => {
           <h3>Target Common Numbers:</h3>
           <p><strong>Direct Numbers:</strong> ${direct}</p>
           <p><strong>House:</strong> ${house} | <strong>Ending:</strong> ${ending}</p>
-          <p>For zero-refresh live streaming and authentic archival charts, visit <a href="${link}">${link}</a>.</p>
+          <p>Check updated live scores and historical charts at <a href="${link}">${link}</a>.</p>
         ]]>
       `.trim();
 
@@ -111,10 +111,10 @@ export const GET: APIRoute = async () => {
   xmlns:atom="http://www.w3.org/2005/Atom"
   xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Teer Result Live • Official Meghalaya Archery Results News</title>
+    <title>Teer Result Live • Meghalaya Archery Results Feed</title>
     <link>${host}/</link>
     <atom:link href="${host}/rss.xml" rel="self" type="application/rss+xml" />
-    <description>Fastest official reporting portal for Shillong Teer, Khanapara Teer, and Juwai Teer traditional archery contest results, daily common numbers, and dream interpretations.</description>
+    <description>Daily informational portal reporting Shillong Teer, Khanapara Teer, and Juwai Teer traditional archery contest results, daily common numbers, and dream interpretations.</description>
     <language>en-in</language>
     <copyright>© 2026 Teer Result Live (teerresultlive.in). All rights reserved.</copyright>
     <lastBuildDate>${pubDate}</lastBuildDate>

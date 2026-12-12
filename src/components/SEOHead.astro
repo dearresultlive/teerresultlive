@@ -9,7 +9,7 @@ interface Props {
 
 const {
   title = "Shillong Teer Result Today Live • Khanapara, Juwai Teer Hit Numbers | Teer Result Live",
-  description = "Get today's fastest Shillong Teer result live, Khanapara Teer, Juwai Teer, previous hit numbers, target common numbers (House & Ending), and complete dream number list.",
+  description = "Live Shillong Teer results, Khanapara Teer, Juwai Teer, previous hit numbers, daily target common numbers, and dream number lookup.",
   canonicalUrl,
   publishDate = new Date().toISOString(),
   noindex = false
@@ -35,7 +35,6 @@ const websiteSchema = {
 };
 
 // Determine page category for contextual schemas
-const isSportsPage = ['/', '/shillong-teer', '/khanapara-teer', '/juwai-teer', '/juwai-morning-teer', '/shillong-night-teer'].includes(cleanPath);
 const isNewsArticle = false; // Prevent artificial dateModified penalties on live result pages
 const isAboutPage = cleanPath === '/about';
 const isContactPage = cleanPath === '/contact';
@@ -77,7 +76,7 @@ const articleSchema = isNewsArticle ? {
       "url": `${host}/favicon.svg`,
       "width": 100,
       "height": 100,
-      "caption": "Teer Result Live Official Logo",
+      "caption": "Teer Result Live Logo",
       "creator": {
         "@type": "Organization",
         "name": "Teer Result Live"
@@ -96,12 +95,12 @@ let pageFaqs: Array<{ q: string; a: string }> = [];
 if (cleanPath === '/shillong-teer') {
   pageFaqs = [
     {
-      q: "Where can I check the fastest Shillong Teer live result?",
-      a: "You can monitor our live results board directly on teerresultlive.in, where zero-refresh updates stream from Polo Ground observers within seconds of declaration."
+      q: "Where can I check Shillong Teer live results today?",
+      a: "You can monitor the live results board directly on teerresultlive.in, where First Round (3:45 PM) and Second Round (4:45 PM) outcomes update automatically after declaration."
     },
     {
       q: "What is Shillong Teer Counter Result?",
-      a: "Shillong Teer Counter Result refers to the official winning hit numbers verified by referees and posted across authorized archery counters and booking stalls across Meghalaya and Assam immediately after the arrow count at Polo Ground."
+      a: "Shillong Teer Counter Result refers to the declared two-digit winning numbers posted across authorized archery counters in Meghalaya and Assam after the arrow count at Polo Ground."
     },
     {
       q: "Is Shillong Teer legal in Meghalaya?",
@@ -120,7 +119,7 @@ if (cleanPath === '/shillong-teer') {
     },
     {
       q: "Where can I get Khanapara Teer hit number alerts?",
-      a: "You can get instant Khanapara Teer 1st Round (4:00 PM) and 2nd Round (4:30 PM) verified hit numbers directly on your phone by joining our official Telegram Channel or using our live board 1-click share button to forward scores directly to your groups."
+      a: "You can get Khanapara Teer 1st Round (4:00 PM) and 2nd Round (4:30 PM) declared hit numbers directly on your phone by joining our Telegram Channel or using our live board 1-click share button to forward scores directly to your groups."
     },
     {
       q: "What happens if rain delays the shooting?",
@@ -147,7 +146,7 @@ if (cleanPath === '/shillong-teer') {
     },
     {
       q: "How to get live alerts for Night Teer?",
-      a: "Join our official Telegram Channel or keep this page open; the live card updates automatically without a manual refresh shortly after results are announced."
+      a: "Join our Telegram Channel or keep this page open; the live card updates automatically without a manual refresh shortly after results are announced."
     }
   ];
 } else if (cleanPath === '/juwai-teer') {
@@ -177,7 +176,7 @@ if (cleanPath === '/shillong-teer') {
     },
     {
       q: "Where is Juwai Morning Teer conducted?",
-      a: "It is officially held at Jowai Archery Ground in the West Jaintia Hills district of Meghalaya."
+      a: "It is held at Jowai Archery Ground in the West Jaintia Hills district of Meghalaya."
     },
     {
       q: "Is Juwai Morning Teer conducted on Sundays?",
@@ -211,7 +210,7 @@ if (cleanPath === '/shillong-teer') {
   pageFaqs = [
     {
       q: "How often is the previous results archive updated?",
-      a: "The archive is automatically updated every day as soon as official First Round and Second Round numbers are declared and verified from Polo Ground."
+      a: "The archive is updated daily as soon as declared First Round and Second Round numbers are confirmed from Polo Ground."
     },
     {
       q: "Can I search numbers for a specific date?",
@@ -297,100 +296,7 @@ const breadcrumbSchema = {
   "itemListElement": breadcrumbItems
 };
 
-// 5. Structured Data: Contextual SportsEvent Schema (Only for sports result pages on shooting days Mon-Sat)
-const todayISTDate = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());
-const isSundayIST = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', weekday: 'short' }).format(new Date()) === 'Sun';
-
-let sportsEventSchema = null;
-if (isSportsPage && !isSundayIST) {
-  let eventName = "Shillong Teer Traditional Archery Competition";
-  let eventDesc = "Daily official traditional archery contest conducted by Khasi Hills Archery Sports Association (KHASA) at Polo Ground, Shillong.";
-  let startTime = `${todayISTDate}T15:45:00+05:30`;
-  let endTime = `${todayISTDate}T16:45:00+05:30`;
-  let locationName = "Polo Ground (KHASA Official Archery Grounds)";
-  let locality = "Shillong";
-  let region = "Meghalaya";
-  let postalCode = "793001";
-  let performerName = "Khasi Hills Traditional Archery Clubs";
-
-  if (cleanPath === '/khanapara-teer') {
-    eventName = "Khanapara Teer Traditional Archery Competition";
-    eventDesc = "Daily official traditional archery contest conducted at Khanapara, Ri-Bhoi on the Assam-Meghalaya border.";
-    startTime = `${todayISTDate}T16:00:00+05:30`;
-    endTime = `${todayISTDate}T16:30:00+05:30`;
-    locationName = "Khanapara Archery Grounds";
-    locality = "Ri-Bhoi";
-    region = "Meghalaya";
-    postalCode = "793101";
-    performerName = "Assam-Meghalaya Border Traditional Archery Clubs";
-  } else if (cleanPath === '/juwai-teer') {
-    eventName = "Juwai Teer Traditional Archery Competition";
-    eventDesc = "Daily official traditional archery contest conducted in Juwai, West Jaintia Hills, Meghalaya.";
-    startTime = `${todayISTDate}T13:45:00+05:30`;
-    endTime = `${todayISTDate}T14:30:00+05:30`;
-    locationName = "Juwai Archery Grounds";
-    locality = "Juwai";
-    region = "Meghalaya";
-    postalCode = "793150";
-    performerName = "West Jaintia Hills Traditional Archery Clubs";
-  } else if (cleanPath === '/juwai-morning-teer') {
-    eventName = "Juwai Morning Teer Traditional Archery Competition";
-    eventDesc = "Daily official morning traditional archery contest conducted at Jowai Archery Ground, West Jaintia Hills, Meghalaya.";
-    startTime = `${todayISTDate}T10:30:00+05:30`;
-    endTime = `${todayISTDate}T11:30:00+05:30`;
-    locationName = "Jowai Archery Ground";
-    locality = "Jowai";
-    region = "Meghalaya";
-    postalCode = "793150";
-    performerName = "West Jaintia Hills Traditional Archery Clubs";
-  } else if (cleanPath === '/shillong-night-teer') {
-    eventName = "Shillong Night Teer Traditional Archery Competition";
-    eventDesc = "Daily official nocturnal traditional archery contest conducted under floodlit grounds in Shillong, Meghalaya.";
-    startTime = `${todayISTDate}T22:30:00+05:30`;
-    endTime = `${todayISTDate}T23:30:00+05:30`;
-    locationName = "Shillong Night Archery Grounds";
-    locality = "Shillong";
-    region = "Meghalaya";
-    postalCode = "793001";
-    performerName = "Shillong Night Traditional Archery Clubs";
-  }
-
-  sportsEventSchema = {
-    "@context": "https://schema.org",
-    "@type": "SportsEvent",
-    "name": eventName,
-    "description": eventDesc,
-    "image": [
-      `${host}/og-image.jpg`
-    ],
-    "startDate": startTime,
-    "endDate": endTime,
-    "eventStatus": "https://schema.org/EventScheduled",
-    "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
-    "location": {
-      "@type": "Place",
-      "name": locationName,
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": locality,
-        "addressRegion": region,
-        "postalCode": postalCode,
-        "addressCountry": "IN"
-      }
-    },
-    "organizer": {
-      "@type": "SportsOrganization",
-      "name": cleanPath === '/khanapara-teer' ? "Khanapara Archery Association" : cleanPath === '/juwai-teer' ? "Juwai Archery Club" : cleanPath === '/juwai-morning-teer' ? "Jowai Morning Archery Association" : cleanPath === '/shillong-night-teer' ? "Shillong Night Traditional Archery Association" : "Khasi Hills Archery Sports Association (KHASA)",
-      "url": host
-    },
-    "performer": {
-      "@type": "SportsTeam",
-      "name": performerName
-    }
-  };
-}
-
-// 6. AboutPage & ContactPage Schemas
+// 5. AboutPage & ContactPage Schemas
 const aboutPageSchema = isAboutPage ? {
   "@context": "https://schema.org",
   "@type": "AboutPage",
@@ -427,8 +333,8 @@ const contactPageSchema = isContactPage ? {
   <meta name="description" content={description} />
   <link rel="canonical" href={cleanCanonical} />
 
-  <!-- Google News & RSS 2.0 Feed Discovery -->
-  <link rel="alternate" type="application/rss+xml" title="Teer Result Live • Official Google News & RSS Feed" href={`${host}/rss.xml`} />
+  <!-- RSS 2.0 Feed Discovery -->
+  <link rel="alternate" type="application/rss+xml" title="Teer Result Live • Live Results RSS Feed" href={`${host}/rss.xml`} />
 
   <!-- Progressive Web App (PWA) Configuration -->
   <link rel="manifest" href="/manifest.json" />
@@ -524,7 +430,6 @@ const contactPageSchema = isContactPage ? {
   <script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
   {articleSchema && <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />}
-  {sportsEventSchema && <script type="application/ld+json" set:html={JSON.stringify(sportsEventSchema)} />}
   {faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />}
   {aboutPageSchema && <script type="application/ld+json" set:html={JSON.stringify(aboutPageSchema)} />}
   {contactPageSchema && <script type="application/ld+json" set:html={JSON.stringify(contactPageSchema)} />}

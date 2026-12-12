@@ -1,7 +1,7 @@
 {
   "name": "Teer Result Live - Shillong & Khanapara Results",
   "short_name": "Teer Live",
-  "description": "Fastest Shillong, Khanapara, Juwai Teer live results, dream numbers, and target common numbers.",
+  "description": "Live Shillong, Khanapara, Juwai Teer results, dream numbers, and daily common target numbers.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",

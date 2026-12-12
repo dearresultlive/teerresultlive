@@ -78,7 +78,7 @@ export default function TeerPrizeCalculator() {
       `▶ *Official Rate:* ${currentRule.ratioLabel} (${currentRule.multiplier}x)\n` +
       `🏆 *Winning Prize:* *₹${calculation.payout.toLocaleString('en-IN')}*\n` +
       `💰 *Net Profit:* *₹${calculation.netProfit.toLocaleString('en-IN')}*\n\n` +
-      `⚡ Calculate live payouts & check fastest results:\n👉 https://teerresultlive.in`;
+      `⚡ Calculate live payouts & check updated results:\n👉 https://teerresultlive.in`;
 
     const url = `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText)}`;
     if (typeof navigator !== 'undefined' && navigator.share && /mobile|android|iphone/i.test(navigator.userAgent)) {
@@ -110,7 +110,7 @@ export default function TeerPrizeCalculator() {
         <div>
           <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-1.5">
             <span>🏆</span>
-            <span>Official Teer Prize &amp; Winnings Calculator</span>
+            <span>Teer Prize &amp; Payout Calculator</span>
           </h2>
           <p className="text-xs text-slate-500 mt-0.5">
             Calculate standard winning payouts based on licensed Shillong &amp; Khanapara counter ratios.
@@ -279,7 +279,7 @@ export default function TeerPrizeCalculator() {
       {/* Official Payout Comparison Matrix */}
       <div className="bg-slate-50/70 border border-slate-200/70 rounded-xl p-3 text-xs space-y-2">
         <div className="flex items-center justify-between text-slate-700 font-extrabold text-[11px] uppercase tracking-wider">
-          <span>Official Meghalaya Teer Payout Table (₹10 Base)</span>
+          <span>Standard Meghalaya Teer Payout Table (₹10 Base)</span>
           <span className="text-slate-400 font-normal">Reference Guide</span>
         </div>
 

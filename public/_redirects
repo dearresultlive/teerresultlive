@@ -1,3 +1,4 @@
 # Cloudflare Pages Edge Redirects
 /night-teer /shillong-night-teer 301
 /khanapramapara-teer /khanapara-teer 301
+/khanapara /khanapara-teer 301

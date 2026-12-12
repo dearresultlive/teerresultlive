@@ -503,7 +503,7 @@ export default function TeerLiveBoard({ initialData }: { initialData: TeerData }
                   : 'bg-emerald-50 text-emerald-700 border-emerald-200'
               }`}>
                 {isSunday ? (
-                  '🏖️ SUNDAY HOLIDAY • LATEST OFFICIAL RESULT'
+                  '🏖️ SUNDAY HOLIDAY • LATEST DECLARED RESULT'
                 ) : games.some(({ key }) => {
                   const g = displayedGames[key];
                   return g && (
@@ -658,7 +658,7 @@ export default function TeerLiveBoard({ initialData }: { initialData: TeerData }
                       : 'bg-slate-50 text-slate-700 border-slate-300'
                   }`}>
                     {isDeclared ? (
-                      isSunday ? 'OFFICIAL RESULT' : 'DECLARED'
+                      isSunday ? 'LATEST RESULT' : 'DECLARED'
                     ) : isAnyDrawing ? (
                       <>
                         <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping"></span>
@@ -806,7 +806,7 @@ export default function TeerLiveBoard({ initialData }: { initialData: TeerData }
                         Yesterday Result
                       </span>
                       <span className="text-[10px] text-slate-600 font-semibold">
-                        Official Winning
+                        Declared Winning
                       </span>
                     </div>
                   </div>

@@ -291,10 +291,10 @@ export default function MobileBottomNav({ currentPath = '/' }: Props) {
                   <div>
                     <div className="flex items-center gap-1.5">
                       <span className="font-black text-slate-900 text-xs sm:text-sm">
-                        Official Telegram Channel
+                        Telegram Updates Channel
                       </span>
                       <span className="bg-[#229ED9] text-white text-[9px] font-black px-1.5 py-0.5 rounded-full uppercase tracking-wider">
-                        INSTANT
+                        LIVE
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-600 font-medium line-clamp-1 mt-0.5">
@@ -385,7 +385,7 @@ export default function MobileBottomNav({ currentPath = '/' }: Props) {
                       </span>
                     </div>
                     <p className="text-[11px] text-slate-500 font-medium line-clamp-1 mt-0.5">
-                      Official FR, SR &amp; Forecast winning rates calculator
+                      Standard FR, SR &amp; Forecast payout rates calculator
                     </p>
                   </div>
                 </div>

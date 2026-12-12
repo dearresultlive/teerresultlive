@@ -413,7 +413,7 @@ export default function SingleGameLiveCard({
               }`}
             >
               {isSunday ? (
-                '🏖️ SUNDAY HOLIDAY • LATEST OFFICIAL RESULT'
+                '🏖️ SUNDAY HOLIDAY • LATEST DECLARED RESULT'
               ) : isAnyDrawing ? (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-rose-600 animate-ping"></span>
@@ -624,7 +624,7 @@ export default function SingleGameLiveCard({
                 Yesterday Result
               </span>
               <span className="text-[10px] text-slate-600 font-semibold">
-                Official Winning
+                Declared Winning
               </span>
             </div>
           </div>
