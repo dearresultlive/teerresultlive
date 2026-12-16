@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T12:45:24.669Z",
+  "updated_at": "2026-12-16T15:48:18.502Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -54,7 +54,7 @@
       "fr_time": "4:00 PM",
       "sr_time": "4:30 PM",
       "fr": "05",
-      "sr": "44",
+      "sr": "97",
       "common_numbers": {
         "direct": [
           "43",
@@ -85,8 +85,7 @@
       ],
       "sr_sources": [
         "instantteer_api",
-        "teerresult_agg",
-        "gas_datacenter"
+        "khanaparateer_org"
       ]
     },
     "juwai": {
