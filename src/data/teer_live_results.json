@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T07:39:44.915Z",
+  "updated_at": "2026-12-16T09:21:37.070Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -63,10 +63,10 @@
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "UPCOMING",
+      "status": "FR DECLARED",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "xx",
+      "fr": "37",
       "sr": "xx",
       "common_numbers": {
         "direct": [
@@ -87,7 +87,16 @@
           7,
           4
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": []
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
