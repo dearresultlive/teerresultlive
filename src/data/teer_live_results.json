@@ -1,6 +1,6 @@
 {
   "date": "2026-12-16",
-  "updated_at": "2026-12-16T15:48:18.502Z",
+  "updated_at": "2026-12-16T18:40:46.931Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -76,7 +76,7 @@
         ]
       },
       "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
+      "sr_verification": "FAST_UPDATE",
       "fr_sources": [
         "instantteer_api",
         "teerresult_agg",
@@ -84,7 +84,6 @@
         "gas_datacenter"
       ],
       "sr_sources": [
-        "instantteer_api",
         "khanaparateer_org"
       ]
     },
@@ -157,14 +156,12 @@
           5
         ]
       },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
+      "fr_verification": "FAST_UPDATE",
+      "sr_verification": "FAST_UPDATE",
       "fr_sources": [
-        "juwaimorning_direct",
         "juwaimorning_api"
       ],
       "sr_sources": [
-        "juwaimorning_direct",
         "juwaimorning_api"
       ]
     },
@@ -175,7 +172,7 @@
       "fr_time": "10:30 PM",
       "sr_time": "11:30 PM",
       "fr": "xx",
-      "sr": "xx",
+      "sr": "80",
       "common_numbers": {
         "direct": [
           "48",
@@ -195,7 +192,16 @@
           5,
           3
         ]
-      }
+      },
+      "fr_verification": "UNVERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "teerresult_agg"
+      ],
+      "sr_sources": [
+        "teerresult_agg",
+        "gas_datacenter"
+      ]
     }
   },
   "common_numbers_date": "2026-12-16"
