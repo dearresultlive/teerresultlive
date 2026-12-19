@@ -1,6 +1,6 @@
 {
   "date": "2026-12-19",
-  "updated_at": "2026-12-18T23:48:17.039Z",
+  "updated_at": "2026-12-19T06:45:47.813Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -92,11 +92,11 @@
     "juwai_morning": {
       "name": "Juwai Morning Teer",
       "location": "Jowai Archery Ground",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "10:30 AM",
       "sr_time": "11:30 AM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "94",
+      "sr": "38",
       "common_numbers": {
         "direct": [
           "14",
@@ -116,7 +116,15 @@
           9,
           0
         ]
-      }
+      },
+      "fr_verification": "FAST_UPDATE",
+      "sr_verification": "FAST_UPDATE",
+      "fr_sources": [
+        "juwaimorning_api"
+      ],
+      "sr_sources": [
+        "juwaimorning_api"
+      ]
     },
     "night": {
       "name": "Shillong Night Teer",
