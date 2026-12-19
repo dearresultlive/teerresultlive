@@ -1,15 +1,15 @@
 {
   "date": "2026-12-19",
-  "updated_at": "2026-12-19T10:28:10.946Z",
+  "updated_at": "2026-12-19T13:53:18.078Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
       "location": "Polo Ground, East Khasi Hills (KHASA Official)",
-      "status": "FR DECLARED",
+      "status": "DECLARED",
       "fr_time": "3:45 PM",
       "sr_time": "4:45 PM",
       "fr": "06",
-      "sr": "xx",
+      "sr": "69",
       "common_numbers": {
         "direct": [
           "40",
@@ -31,22 +31,30 @@
         ]
       },
       "fr_verification": "VERIFIED",
-      "sr_verification": "UNVERIFIED",
+      "sr_verification": "VERIFIED",
       "fr_sources": [
         "polo_ground_cdn",
+        "teerresulttoday",
         "teerresult_agg",
+        "teertarget_com",
         "gas_datacenter"
       ],
-      "sr_sources": []
+      "sr_sources": [
+        "polo_ground_cdn",
+        "teerresulttoday",
+        "teerresult_agg",
+        "teertarget_com",
+        "gas_datacenter"
+      ]
     },
     "khanapara": {
       "name": "Khanapara Teer",
       "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "4:00 PM",
       "sr_time": "4:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "84",
+      "sr": "60",
       "common_numbers": {
         "direct": [
           "07",
@@ -66,7 +74,18 @@
           8,
           2
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "teerresult_agg",
+        "khanaparateer_org",
+        "gas_datacenter"
+      ],
+      "sr_sources": [
+        "teerresult_agg",
+        "khanaparateer_org"
+      ]
     },
     "juwai": {
       "name": "Juwai Teer",
