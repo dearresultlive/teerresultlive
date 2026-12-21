@@ -1,6 +1,6 @@
 {
   "date": "2026-12-21",
-  "updated_at": "2026-12-21T12:35:29.023Z",
+  "updated_at": "2026-12-21T17:37:35.115Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -157,12 +157,14 @@
           7
         ]
       },
-      "fr_verification": "FAST_UPDATE",
-      "sr_verification": "FAST_UPDATE",
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
       "fr_sources": [
+        "juwaimorning_direct",
         "juwaimorning_api"
       ],
       "sr_sources": [
+        "juwaimorning_direct",
         "juwaimorning_api"
       ]
     },
@@ -193,7 +195,11 @@
           9,
           2
         ]
-      }
+      },
+      "fr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "teerresult_agg"
+      ]
     }
   },
   "common_numbers_date": "2026-12-21"
