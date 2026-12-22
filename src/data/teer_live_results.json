@@ -1,14 +1,14 @@
 {
   "date": "2026-12-22",
-  "updated_at": "2026-12-22T07:47:55.211Z",
+  "updated_at": "2026-12-22T10:40:13.871Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
       "location": "Polo Ground, East Khasi Hills (KHASA Official)",
-      "status": "UPCOMING",
+      "status": "FR DECLARED",
       "fr_time": "3:45 PM",
       "sr_time": "4:45 PM",
-      "fr": "xx",
+      "fr": "00",
       "sr": "xx",
       "common_numbers": {
         "direct": [
@@ -29,15 +29,25 @@
           0,
           9
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "polo_ground_cdn",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": []
     },
     "khanapara": {
       "name": "Khanapara Teer",
       "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
-      "status": "UPCOMING",
+      "status": "FR DECLARED",
       "fr_time": "4:00 PM",
       "sr_time": "4:30 PM",
-      "fr": "xx",
+      "fr": "96",
       "sr": "xx",
       "common_numbers": {
         "direct": [
@@ -58,16 +68,24 @@
           2,
           5
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": []
     },
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "79",
+      "sr": "18",
       "common_numbers": {
         "direct": [
           "84",
@@ -87,7 +105,21 @@
           5,
           9
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ]
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
