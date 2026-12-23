@@ -1,14 +1,14 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T07:40:43.995Z",
+  "updated_at": "2026-12-23T10:43:45.619Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
       "location": "Polo Ground, East Khasi Hills (KHASA Official)",
-      "status": "UPCOMING",
+      "status": "FR DECLARED",
       "fr_time": "3:45 PM",
       "sr_time": "4:45 PM",
-      "fr": "xx",
+      "fr": "18",
       "sr": "xx",
       "common_numbers": {
         "direct": [
@@ -29,7 +29,16 @@
           1,
           0
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "polo_ground_cdn",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": []
     },
     "khanapara": {
       "name": "Khanapara Teer",
@@ -63,11 +72,11 @@
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "77",
+      "sr": "32",
       "common_numbers": {
         "direct": [
           "97",
@@ -87,7 +96,18 @@
           8,
           2
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": [
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ]
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
