@@ -1,6 +1,6 @@
 {
   "date": "2026-12-23",
-  "updated_at": "2026-12-23T11:59:10.225Z",
+  "updated_at": "2026-12-23T15:32:36.270Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -76,13 +76,15 @@
         ]
       },
       "fr_verification": "VERIFIED",
-      "sr_verification": "FAST_UPDATE",
+      "sr_verification": "VERIFIED",
       "fr_sources": [
         "teerresult_agg",
         "khanaparateer_org",
         "gas_datacenter"
       ],
       "sr_sources": [
+        "instantteer_api",
+        "khanaparateer_org",
         "teerresults_com"
       ]
     },
@@ -154,12 +156,14 @@
           6
         ]
       },
-      "fr_verification": "FAST_UPDATE",
-      "sr_verification": "FAST_UPDATE",
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
       "fr_sources": [
+        "juwaimorning_direct",
         "juwaimorning_api"
       ],
       "sr_sources": [
+        "juwaimorning_direct",
         "juwaimorning_api"
       ]
     },
