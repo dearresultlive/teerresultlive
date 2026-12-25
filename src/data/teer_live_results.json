@@ -1,6 +1,6 @@
 {
   "date": "2026-12-25",
-  "updated_at": "2026-12-25T10:58:48.156Z",
+  "updated_at": "2026-12-25T11:56:02.034Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -32,6 +32,10 @@
       },
       "fr_verification": "UNVERIFIED",
       "fr_sources": [
+        "gas_datacenter"
+      ],
+      "sr_verification": "UNVERIFIED",
+      "sr_sources": [
         "gas_datacenter"
       ]
     },
