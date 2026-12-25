@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-25",
-  "updated_at": "2026-12-25T11:56:02.034Z",
+  "date": "2026-12-26",
+  "updated_at": "2026-12-25T21:11:25.932Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -29,15 +29,7 @@
           9,
           1
         ]
-      },
-      "fr_verification": "UNVERIFIED",
-      "fr_sources": [
-        "gas_datacenter"
-      ],
-      "sr_verification": "UNVERIFIED",
-      "sr_sources": [
-        "gas_datacenter"
-      ]
+      }
     },
     "khanapara": {
       "name": "Khanapara Teer",
@@ -71,47 +63,31 @@
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "15",
-      "sr": "82",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "63",
-          "23",
-          "40",
-          "18",
-          "60",
-          "68"
+          "97",
+          "67",
+          "12",
+          "45",
+          "92",
+          "95"
         ],
         "house": [
-          6,
-          4,
-          1
+          9,
+          1,
+          4
         ],
         "ending": [
-          3,
-          0,
-          8
+          7,
+          2,
+          5
         ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter",
-        "teerresults_com"
-      ],
-      "sr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter",
-        "teerresults_com"
-      ]
+      }
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
@@ -152,25 +128,25 @@
       "sr": "xx",
       "common_numbers": {
         "direct": [
-          "49",
-          "11",
-          "10",
-          "94",
-          "40",
-          "44"
+          "55",
+          "09",
+          "72",
+          "00",
+          "52",
+          "50"
         ],
         "house": [
-          4,
-          1,
-          9
+          5,
+          7,
+          0
         ],
         "ending": [
-          9,
-          0,
-          4
+          5,
+          2,
+          0
         ]
       }
     }
   },
-  "common_numbers_date": "2026-12-25"
+  "common_numbers_date": "2026-12-26"
 }
