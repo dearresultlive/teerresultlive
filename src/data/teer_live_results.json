@@ -1,14 +1,14 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-25T21:11:25.932Z",
+  "updated_at": "2026-12-26T10:31:13.723Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
       "location": "Polo Ground, East Khasi Hills (KHASA Official)",
-      "status": "UPCOMING",
+      "status": "FR DECLARED",
       "fr_time": "3:45 PM",
       "sr_time": "4:45 PM",
-      "fr": "xx",
+      "fr": "20",
       "sr": "xx",
       "common_numbers": {
         "direct": [
@@ -29,7 +29,15 @@
           9,
           1
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": []
     },
     "khanapara": {
       "name": "Khanapara Teer",
@@ -63,11 +71,11 @@
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "94",
+      "sr": "66",
       "common_numbers": {
         "direct": [
           "97",
@@ -87,15 +95,31 @@
           2,
           5
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter",
+        "teerresults_com"
+      ],
+      "sr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter",
+        "teerresults_com"
+      ]
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
       "location": "Jowai Archery Ground",
-      "status": "UPCOMING",
+      "status": "FR DECLARED",
       "fr_time": "10:30 AM",
       "sr_time": "11:30 AM",
-      "fr": "xx",
+      "fr": "82",
       "sr": "xx",
       "common_numbers": {
         "direct": [
@@ -116,7 +140,13 @@
           0,
           6
         ]
-      }
+      },
+      "fr_verification": "FAST_UPDATE",
+      "sr_verification": "UNVERIFIED",
+      "fr_sources": [
+        "juwaimorning_direct"
+      ],
+      "sr_sources": []
     },
     "night": {
       "name": "Shillong Night Teer",
