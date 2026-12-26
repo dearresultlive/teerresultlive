@@ -1,6 +1,6 @@
 {
   "date": "2026-12-26",
-  "updated_at": "2026-12-26T14:43:03.694Z",
+  "updated_at": "2026-12-26T19:58:57.526Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -169,11 +169,11 @@
     "night": {
       "name": "Shillong Night Teer",
       "location": "Shillong Club Night Archery Ground",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "10:30 PM",
       "sr_time": "11:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "16",
+      "sr": "15",
       "common_numbers": {
         "direct": [
           "55",
@@ -193,7 +193,16 @@
           2,
           0
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "FAST_UPDATE",
+      "fr_sources": [
+        "nightteer_direct",
+        "gas_datacenter"
+      ],
+      "sr_sources": [
+        "nightteer_direct"
+      ]
     }
   },
   "common_numbers_date": "2026-12-26"
