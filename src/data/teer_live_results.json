@@ -1,15 +1,15 @@
 {
   "date": "2026-12-28",
-  "updated_at": "2026-12-28T08:38:26.126Z",
+  "updated_at": "2026-12-28T12:12:56.151Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
       "location": "Polo Ground, East Khasi Hills (KHASA Official)",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "3:45 PM",
       "sr_time": "4:45 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "29",
+      "sr": "98",
       "common_numbers": {
         "direct": [
           "67",
@@ -29,16 +29,30 @@
           2,
           0
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ],
+      "sr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter"
+      ]
     },
     "khanapara": {
       "name": "Khanapara Teer",
       "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "4:00 PM",
       "sr_time": "4:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "21",
+      "sr": "49",
       "common_numbers": {
         "direct": [
           "04",
@@ -58,16 +72,30 @@
           1,
           9
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresult_agg",
+        "khanaparateer_org",
+        "gas_datacenter"
+      ],
+      "sr_sources": [
+        "instantteer_api",
+        "teerresult_agg",
+        "khanaparateer_org",
+        "gas_datacenter"
+      ]
     },
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "UPCOMING",
+      "status": "DECLARED",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "xx",
-      "sr": "xx",
+      "fr": "64",
+      "sr": "97",
       "common_numbers": {
         "direct": [
           "60",
@@ -87,7 +115,23 @@
           6,
           5
         ]
-      }
+      },
+      "fr_verification": "VERIFIED",
+      "sr_verification": "VERIFIED",
+      "fr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter",
+        "teerresults_com"
+      ],
+      "sr_sources": [
+        "instantteer_api",
+        "teerresulttoday",
+        "teerresult_agg",
+        "gas_datacenter",
+        "teerresults_com"
+      ]
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
