@@ -1,23 +1,52 @@
 {
-  "date": "2026-12-28",
-  "updated_at": "2026-12-28T18:38:00.464Z",
+  "date": "2026-12-29",
+  "updated_at": "2026-12-29T00:32:26.244Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
       "location": "Polo Ground, East Khasi Hills (KHASA Official)",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "3:45 PM",
       "sr_time": "4:45 PM",
-      "fr": "29",
-      "sr": "98",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "67",
           "27",
-          "22",
-          "10",
+          "69",
+          "17",
+          "28",
           "62",
-          "60"
+          "18"
+        ],
+        "house": [
+          1,
+          2,
+          6
+        ],
+        "ending": [
+          7,
+          8,
+          2
+        ]
+      }
+    },
+    "khanapara": {
+      "name": "Khanapara Teer",
+      "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
+      "status": "UPCOMING",
+      "fr_time": "4:00 PM",
+      "sr_time": "4:30 PM",
+      "fr": "xx",
+      "sr": "xx",
+      "common_numbers": {
+        "direct": [
+          "70",
+          "28",
+          "60",
+          "29",
+          "15",
+          "69"
         ],
         "house": [
           6,
@@ -25,190 +54,99 @@
           1
         ],
         "ending": [
-          7,
-          2,
-          0
-        ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter"
-      ],
-      "sr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter"
-      ]
-    },
-    "khanapara": {
-      "name": "Khanapara Teer",
-      "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
-      "status": "DECLARED",
-      "fr_time": "4:00 PM",
-      "sr_time": "4:30 PM",
-      "fr": "21",
-      "sr": "49",
-      "common_numbers": {
-        "direct": [
-          "04",
-          "22",
-          "61",
-          "59",
-          "01",
-          "09"
-        ],
-        "house": [
           0,
-          6,
+          9,
           5
-        ],
-        "ending": [
-          4,
-          1,
-          9
         ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "instantteer_api",
-        "teerresult_agg",
-        "khanaparateer_org",
-        "gas_datacenter"
-      ],
-      "sr_sources": [
-        "instantteer_api",
-        "teerresult_agg",
-        "khanaparateer_org",
-        "gas_datacenter"
-      ]
+      }
     },
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "64",
-      "sr": "97",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "60",
-          "28",
-          "50",
-          "96",
-          "05",
-          "56"
+          "61",
+          "33",
+          "51",
+          "67",
+          "06",
+          "57"
         ],
         "house": [
           5,
-          9,
+          6,
           0
         ],
         "ending": [
-          0,
-          6,
-          5
+          1,
+          7,
+          6
         ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter",
-        "teerresults_com"
-      ],
-      "sr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter",
-        "teerresults_com"
-      ]
+      }
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
       "location": "Jowai Archery Ground",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "10:30 AM",
       "sr_time": "11:30 AM",
-      "fr": "30",
-      "sr": "73",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "79",
-          "15",
-          "87",
-          "24",
-          "77",
-          "74"
+          "03",
+          "43",
+          "38",
+          "50",
+          "08",
+          "00"
         ],
         "house": [
-          7,
-          8,
-          2
+          0,
+          3,
+          5
         ],
         "ending": [
-          9,
-          7,
-          4
+          3,
+          8,
+          0
         ]
-      },
-      "fr_verification": "FAST_UPDATE",
-      "sr_verification": "FAST_UPDATE",
-      "fr_sources": [
-        "juwaimorning_direct"
-      ],
-      "sr_sources": [
-        "juwaimorning_direct"
-      ]
+      }
     },
     "night": {
       "name": "Shillong Night Teer",
       "location": "Shillong Club Night Archery Ground",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "10:30 PM",
       "sr_time": "11:30 PM",
-      "fr": "64",
-      "sr": "72",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "31",
+          "27",
           "01",
-          "21",
-          "15",
-          "76",
-          "25"
+          "63",
+          "72",
+          "23",
+          "22"
         ],
         "house": [
           2,
-          1,
+          6,
           7
         ],
         "ending": [
-          1,
-          5,
-          6
+          7,
+          3,
+          2
         ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "nightteer_direct",
-        "gas_datacenter"
-      ],
-      "sr_sources": [
-        "teerresult_agg",
-        "gas_datacenter"
-      ]
+      }
     }
   },
-  "common_numbers_date": "2026-12-28"
+  "common_numbers_date": "2026-12-29"
 }
