@@ -1,5 +1,18 @@
 [
   {
+    "date": "2026-12-29",
+    "shillong_fr": "20",
+    "shillong_sr": "60",
+    "khanapara_fr": "69",
+    "khanapara_sr": "54",
+    "juwai_fr": "10",
+    "juwai_sr": "57",
+    "juwai_morning_fr": "02",
+    "juwai_morning_sr": "23",
+    "night_fr": "70",
+    "night_sr": "17"
+  },
+  {
     "date": "2026-12-28",
     "shillong_fr": "29",
     "shillong_sr": "98",
@@ -375,18 +388,5 @@
     "juwai_morning_sr": "13",
     "night_fr": "15",
     "night_sr": "43"
-  },
-  {
-    "date": "2026-11-21",
-    "shillong_fr": "30",
-    "shillong_sr": "39",
-    "khanapara_fr": "80",
-    "khanapara_sr": "85",
-    "juwai_fr": "73",
-    "juwai_sr": "25",
-    "juwai_morning_fr": "79",
-    "juwai_morning_sr": "18",
-    "night_fr": "33",
-    "night_sr": "19"
   }
 ]
