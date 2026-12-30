@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-30",
-  "updated_at": "2026-12-30T12:32:49.829Z",
+  "date": "2026-12-31",
+  "updated_at": "2026-12-30T21:54:50.927Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -15,9 +15,9 @@
           "80",
           "40",
           "25",
-          "39",
+          "32",
           "85",
-          "89"
+          "82"
         ],
         "house": [
           8,
@@ -27,103 +27,67 @@
         "ending": [
           0,
           5,
-          9
+          2
         ]
-      },
-      "fr_verification": "UNVERIFIED",
-      "fr_sources": [
-        "gas_datacenter"
-      ],
-      "sr_verification": "UNVERIFIED",
-      "sr_sources": [
-        "gas_datacenter"
-      ]
+      }
     },
     "khanapara": {
       "name": "Khanapara Teer",
       "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "4:00 PM",
       "sr_time": "4:30 PM",
-      "fr": "53",
-      "sr": "19",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "23",
-          "15",
-          "13",
-          "64",
-          "58",
-          "14"
+          "72",
+          "34",
+          "62",
+          "59",
+          "17",
+          "69"
         ],
         "house": [
-          1,
           6,
-          5
+          5,
+          1
         ],
         "ending": [
-          3,
-          4,
-          8
+          2,
+          9,
+          7
         ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "instantteer_api",
-        "teerresult_agg",
-        "khanaparateer_org",
-        "gas_datacenter"
-      ],
-      "sr_sources": [
-        "instantteer_api",
-        "khanaparateer_org"
-      ]
+      }
     },
     "juwai": {
       "name": "Juwai Teer",
       "location": "Juwai, West Jaintia Hills Traditional Ground",
-      "status": "DECLARED",
+      "status": "UPCOMING",
       "fr_time": "1:45 PM",
       "sr_time": "2:30 PM",
-      "fr": "55",
-      "sr": "82",
+      "fr": "xx",
+      "sr": "xx",
       "common_numbers": {
         "direct": [
-          "67",
-          "47",
-          "12",
-          "50",
-          "62",
-          "60"
+          "37",
+          "27",
+          "52",
+          "85",
+          "32",
+          "35"
         ],
         "house": [
-          6,
-          1,
-          5
+          3,
+          5,
+          8
         ],
         "ending": [
           7,
           2,
-          0
+          5
         ]
-      },
-      "fr_verification": "VERIFIED",
-      "sr_verification": "VERIFIED",
-      "fr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter",
-        "teerresults_com"
-      ],
-      "sr_sources": [
-        "instantteer_api",
-        "teerresulttoday",
-        "teerresult_agg",
-        "gas_datacenter",
-        "teerresults_com"
-      ]
+      }
     },
     "juwai_morning": {
       "name": "Juwai Morning Teer",
@@ -135,21 +99,21 @@
       "sr": "xx",
       "common_numbers": {
         "direct": [
-          "25",
-          "21",
           "03",
-          "70",
-          "23",
-          "20"
+          "43",
+          "38",
+          "50",
+          "08",
+          "00"
         ],
         "house": [
-          2,
           0,
-          7
+          3,
+          5
         ],
         "ending": [
-          5,
           3,
+          8,
           0
         ]
       }
@@ -164,25 +128,25 @@
       "sr": "xx",
       "common_numbers": {
         "direct": [
-          "87",
-          "53",
-          "72",
-          "30",
-          "82",
-          "80"
+          "54",
+          "34",
+          "69",
+          "00",
+          "59",
+          "50"
         ],
         "house": [
-          8,
-          7,
-          3
+          5,
+          6,
+          0
         ],
         "ending": [
-          7,
-          2,
+          4,
+          9,
           0
         ]
       }
     }
   },
-  "common_numbers_date": "2026-12-30"
+  "common_numbers_date": "2026-12-31"
 }
