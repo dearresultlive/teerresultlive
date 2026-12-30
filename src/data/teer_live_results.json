@@ -1,6 +1,6 @@
 {
   "date": "2026-12-30",
-  "updated_at": "2026-12-30T11:09:04.923Z",
+  "updated_at": "2026-12-30T12:32:49.829Z",
   "games": {
     "shillong": {
       "name": "Shillong Teer",
@@ -33,16 +33,20 @@
       "fr_verification": "UNVERIFIED",
       "fr_sources": [
         "gas_datacenter"
+      ],
+      "sr_verification": "UNVERIFIED",
+      "sr_sources": [
+        "gas_datacenter"
       ]
     },
     "khanapara": {
       "name": "Khanapara Teer",
       "location": "Khanapara (Assam-Meghalaya Border / Guwahati Gate)",
-      "status": "FR DECLARED",
+      "status": "DECLARED",
       "fr_time": "4:00 PM",
       "sr_time": "4:30 PM",
       "fr": "53",
-      "sr": "xx",
+      "sr": "19",
       "common_numbers": {
         "direct": [
           "23",
@@ -64,14 +68,17 @@
         ]
       },
       "fr_verification": "VERIFIED",
-      "sr_verification": "UNVERIFIED",
+      "sr_verification": "VERIFIED",
       "fr_sources": [
         "instantteer_api",
         "teerresult_agg",
         "khanaparateer_org",
         "gas_datacenter"
       ],
-      "sr_sources": []
+      "sr_sources": [
+        "instantteer_api",
+        "khanaparateer_org"
+      ]
     },
     "juwai": {
       "name": "Juwai Teer",
